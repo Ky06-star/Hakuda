@@ -1,0 +1,9 @@
+<div>
+    <div class="@("swiper-" + ViewBag.Group) swiper-container">
+        <div class="swiper-wrapper">
+            @await Component.InvokeAsync("Product", new { type = (string)ViewBag.Type, take = 8, wrapper = (string)ViewBag.Wrapper })
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+    </div>
+</div>

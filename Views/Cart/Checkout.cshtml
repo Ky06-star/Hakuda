@@ -1,0 +1,113 @@
+@model CartViewModel
+@using Hakuda.Models
+@using Hakuda.Utilities
+@{
+    ViewData["Title"] = "Thanh toán - HAKUDA";
+    int fee = ViewBag.ShippingFee is int f ? f : 0;
+
+    // Giữ lại những gì khách đã nhập khi trang báo lỗi
+    string Old(string name, string prefill = "") => Context.Request.HasFormContentType ? Context.Request.Form[name].ToString() : prefill;
+    var customer = ViewBag.Customer as TbAccount;
+}
+<section class="main-cart-page">
+    <div class="container ck">
+        <div class="ck-head">
+            <partial name="_CheckoutSteps" model="2" />
+        </div>
+        @if (ViewBag.Error != null)
+        {
+            <div class="ck-note error" role="alert">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.4v.1" /></svg>
+                <div>@ViewBag.Error</div>
+            </div>
+        }
+        <form method="post" action="/gio-hang/thanh-toan" class="ck-form">
+            <div class="ck-grid">
+                <div>
+                    <section class="ck-panel">
+                        <h2 class="ck-heading">Thông tin nhận hàng</h2>
+                        <div class="ck-fields">
+                            <div class="ck-field wide">
+                                <label for="ck-name">Họ và tên</label>
+                                <input id="ck-name" name="customerName" value="@Old("customerName", customer?.FullName)" maxlength="150" autocomplete="name" required />
+                            </div>
+                            <div class="ck-field">
+                                <label for="ck-phone">Số điện thoại</label>
+                                <input id="ck-phone" type="tel" name="phone" value="@Old("phone", customer?.Phone)" maxlength="15" autocomplete="tel" required />
+                            </div>
+                            <div class="ck-field">
+                                <label for="ck-email">Email <span>(không bắt buộc)</span></label>
+                                <input id="ck-email" type="email" name="email" value="@Old("email", customer?.Email)" maxlength="150" autocomplete="email" />
+                            </div>
+                            <div class="ck-field wide">
+                                <label for="ck-address">Địa chỉ nhận hàng</label>
+                                <input id="ck-address" name="address" value="@Old("address")" maxlength="250" placeholder="Số nhà, đường, phường/xã, tỉnh/thành phố" autocomplete="street-address" required />
+                            </div>
+                            <div class="ck-field wide">
+                                <label for="ck-note">Ghi chú <span>(không bắt buộc)</span></label>
+                                <textarea id="ck-note" name="note" rows="3" maxlength="500" placeholder="Ví dụ: gọi trước khi giao">@Old("note")</textarea>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="ck-panel">
+                        <h2 class="ck-heading">Phương thức thanh toán</h2>
+                        @if (Model.HasPreOrder)
+                        {
+                            <div class="ck-note warn"><div>Giỏ hàng có sản phẩm <strong>Pre-Order</strong> nên đơn này chỉ nhận thanh toán trước.</div></div>
+                        }
+                        <div class="pay-options">
+                            <label class="pay-card @(Model.HasPreOrder ? "active" : "")" data-method="BANK">
+                                <input type="radio" name="paymentMethod" value="BANK" checked="@Model.HasPreOrder" />
+                                <span class="pay-dot"></span>
+                                <span class="pay-text">
+                                    <strong>Thanh toán trước bằng mã QR</strong>
+                                    <small>Quét mã VietQR bằng app ngân hàng. Đơn được đặt thành công khi shop nhận được tiền.</small>
+                                </span>
+                                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.500v2.500H14zM17.500 17.500H20V20h-2.500zM17.500 14H20M14 20h1" /></svg>
+                            </label>
+                            @if (!Model.HasPreOrder)
+                            {
+                                <label class="pay-card active" data-method="COD">
+                                    <input type="radio" name="paymentMethod" value="COD" checked />
+                                    <span class="pay-dot"></span>
+                                    <span class="pay-text">
+                                        <strong>Thanh toán khi nhận hàng</strong>
+                                        <small>Kiểm tra hàng rồi trả tiền mặt cho nhân viên giao hàng.</small>
+                                    </span>
+                                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.500h18v11H3z" /><circle cx="12" cy="12" r="2.600" /><path d="M6 9.500v5M18 9.500v5" stroke-linecap="round" /></svg>
+                                </label>
+                            }
+                        </div>
+                        <div class="ck-note"><div id="pay-note" data-total="@Function.FormatPrice(Model.Total + fee)" aria-live="polite"></div></div>
+                    </section>
+                </div>
+                <aside class="ck-panel ck-side">
+                    <h2 class="ck-heading">Đơn hàng của bạn</h2>
+                    <ul class="ck-mini">
+                        @foreach (var line in Model.Lines)
+                        {
+                            <li>
+                                <span class="ck-thumb"><img src="@line.Product.Image" width="60" height="60" alt="" /></span>
+                                <span><span class="ck-name">@line.Product.Title</span><span class="ck-muted ck-small">Số lượng: @line.Quantity</span></span>
+                                <span class="ck-price">@Function.FormatPrice(line.LineTotal)₫</span>
+                            </li>
+                        }
+                    </ul>
+                    <dl class="ck-rows">
+                        <div><dt>Tạm tính (@Model.Count sản phẩm)</dt><dd>@Function.FormatPrice(Model.Total)₫</dd></div>
+                        <div><dt>Phí vận chuyển</dt><dd>@(fee > 0 ? Function.FormatPrice(fee) + "₫" : "Miễn phí")</dd></div>
+                        <div class="total"><dt>Tổng cộng</dt><dd>@Function.FormatPrice(Model.Total + fee)₫</dd></div>
+                    </dl>
+                    <button type="submit" id="pay-submit" class="ck-btn">@(Model.HasPreOrder ? "Tiếp tục quét mã QR" : "Đặt hàng")</button>
+                    <p class="ck-after"><a href="/gio-hang" class="ck-link">Quay về giỏ hàng</a></p>
+                </aside>
+            </div>
+        </form>
+    </div>
+</section>
+<script src="/assets/js/checkout.js" asp-append-version="true"></script>
+
+@section Styles {
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/breadcrumb_style.scss.css" />
+    <link rel="stylesheet" href="/assets/css/checkout.css" asp-append-version="true" />
+}

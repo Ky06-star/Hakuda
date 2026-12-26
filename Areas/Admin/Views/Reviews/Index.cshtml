@@ -1,0 +1,59 @@
+@model FeedbackViewModel
+@{
+    ViewData["Title"] = "Đánh giá, bình luận";
+    bool blog = Model.Type == "blog";
+}
+<div class="content-wrapper">
+    <section class="content-header"><div class="container-fluid"><h1>Đánh giá, bình luận</h1></div></section>
+    <section class="content"><div class="container-fluid">
+        <div class="mb-3">
+            <a href="/Admin/Reviews" class="btn btn-sm @(blog ? "btn-outline-dark" : "btn-dark")">Đánh giá sản phẩm (@Model.WaitingProduct đang ẩn)</a>
+            <a href="/Admin/Reviews?type=blog" class="btn btn-sm @(blog ? "btn-dark" : "btn-outline-dark")">Bình luận bài viết (@Model.WaitingBlog đang ẩn)</a>
+        </div>
+        <div class="card"><div class="card-body table-responsive p-0">
+            <table class="table table-hover">
+                <thead><tr><th>Người gửi</th><th>Nội dung</th><th>@(blog ? "Bài viết" : "Sản phẩm")</th><th>Ngày gửi</th><th>Trạng thái</th><th></th></tr></thead>
+                <tbody>
+                @if (Model.Items.Count == 0)
+                {
+                    <tr><td colspan="6" class="text-muted">@(blog ? "Chưa có bình luận nào." : "Chưa có đánh giá nào.")</td></tr>
+                }
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>@item.Name<div class="small text-muted">@item.Email</div></td>
+                        <td style="min-width:240px;white-space:normal;overflow-wrap:anywhere">@if (item.Star != null) { <div>@item.Star/5 sao</div> }@item.Detail</td>
+                        <td style="min-width:200px;white-space:normal"><a href="@item.TargetUrl" target="_blank">@item.TargetTitle</a></td>
+                        <td>@(item.CreatedDate?.ToString("dd/MM/yyyy HH:mm"))</td>
+                        <td>@if (item.IsActive) { <span class="badge badge-success">Đang hiện</span> } else { <span class="badge badge-warning">Đang ẩn</span> }</td>
+                        <td class="text-nowrap">
+                            <form asp-action="SetVisible" method="post" class="d-inline">
+                                <input type="hidden" name="type" value="@Model.Type" />
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <input type="hidden" name="page" value="@Model.Page" />
+                                <input type="hidden" name="visible" value="@((!item.IsActive).ToString().ToLower())" />
+                                <button type="submit" class="btn btn-sm @(item.IsActive ? "btn-outline-secondary" : "btn-primary")">@(item.IsActive ? "Ẩn" : "Duyệt")</button>
+                            </form>
+                            <form asp-action="Delete" method="post" class="d-inline" onsubmit="return confirm('Xóa vĩnh viễn nội dung này?');">
+                                <input type="hidden" name="type" value="@Model.Type" />
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <input type="hidden" name="page" value="@Model.Page" />
+                                <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div></div>
+        @if (Model.TotalPages > 1)
+        {
+            <nav><ul class="pagination">
+                @for (int i = 1; i <= Model.TotalPages; i++)
+                {
+                    <li class="page-item @(i == Model.Page ? "active" : "")"><a class="page-link" href="/Admin/Reviews?type=@Model.Type&page=@i">@i</a></li>
+                }
+            </ul></nav>
+        }
+    </div></section>
+</div>

@@ -1,0 +1,71 @@
+@model TbBlog
+@{
+    ViewData["Title"] = Model.Title + " - HAKUDA";
+    var comments = (List<TbBlogComment>)ViewBag.blogComment;
+    var related = (List<TbBlog>)ViewBag.blogRelated;
+}
+<section class="blogpage">
+    <div class="container layout-article">
+        <div class="bg_blog">
+            <article class="article-main">
+                <div class="row">
+                    <div class="col-lg-2 col-12"></div>
+                    <div class="right-content col-lg-8 col-12">
+                        <div class="article-details clearfix">
+                            <h1 class="article-title">@Model.Title</h1>
+                            <div class="posts">
+                                <div class="time-post f">@(Model.CreatedDate?.ToString("dd/MM/yyyy")) &nbsp;|&nbsp; @comments.Count bình luận</div>
+                            </div>
+                            <div class="rte">@Html.Raw(Model.Detail)</div>
+                        </div>
+
+                        <div class="blog-comment margin-top-15" id="binh-luan" style="scroll-margin-top:170px">
+                            @if (TempData["ReviewMsg"] != null)
+                            {
+                                <div class="alert alert-warning" role="status">@TempData["ReviewMsg"]</div>
+                            }
+                            <h4>@comments.Count bình luận</h4>
+                            @foreach (var item in comments)
+                            {
+                                <div style="border-bottom:1px solid #eee;padding:8px 0">
+                                    <strong>@item.Name</strong> <small>@(item.CreatedDate?.ToString("dd/MM/yyyy"))</small>
+                                    <p>@item.Detail</p>
+                                </div>
+                            }
+                            <h4 class="margin-top-15">Để lại bình luận</h4>
+                            <form method="post" action="/blog/comment">
+                                <input type="hidden" name="blogId" value="@Model.BlogId" />
+                                <div class="form-group"><input class="form-control" name="name" maxlength="50" placeholder="Họ tên" required /></div>
+                                <div class="form-group"><input class="form-control" name="email" type="email" maxlength="50" placeholder="Email" /></div>
+                                <div class="form-group"><textarea class="form-control" name="detail" rows="4" maxlength="200" placeholder="Nội dung bình luận" required></textarea></div>
+                                <button type="submit" class="btn btn_base">Gửi bình luận</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            @if (related.Count > 0)
+            {
+                <h2 class="title-module margin-top-15">Bài viết khác</h2>
+                <div class="row">
+                    @foreach (var item in related)
+                    {
+                        string sUrl = Function.BlogUrl(item.Alias, item.BlogId);
+                        <div class="col-lg-3 col-md-3 col-sm-6">
+                            <div class="item_blog_index">
+                                <a class="image-blog" href="@sUrl" title="@item.Title"><img width="800" height="500" src="@item.Image" alt="@item.Title" class="img-responsive" /></a>
+                                <div class="blog_content"><h3><a href="@sUrl" title="@item.Title">@item.Title</a></h3></div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/breadcrumb_style.scss.css" />
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/blog_article_style.scss.css" />
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/sidebar_style.scss.css" />
+}

@@ -1,0 +1,73 @@
+@model Hakuda.Models.TbProductCategory
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Sửa danh mục sản phẩm";
+}
+
+<div class="content-wrapper">
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6"><h1>Sửa danh mục sản phẩm</h1></div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="/Admin">Home</a></li>
+                        <li class="breadcrumb-item active">danh mục sản phẩm</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="content">
+        <div class="container-fluid">
+            <div class="card card-primary">
+                <div class="card-header"><h3 class="card-title">Sửa danh mục sản phẩm</h3></div>
+                <form asp-action="Edit" method="post">
+                    <div class="card-body">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" name="id" value="@Model.CategoryProductId" />
+                <div class="form-group">
+                    <label asp-for="Title" class="control-label">Tiêu đề</label>
+                    <input asp-for="Title" class="form-control" type="text" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Alias" class="control-label">Alias (bỏ trống để tự sinh)</label>
+                    <input asp-for="Alias" class="form-control" type="text" />
+                    <span asp-validation-for="Alias" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Description" class="control-label">Mô tả</label>
+                    <input asp-for="Description" class="form-control" type="text" />
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Icon" class="control-label">Icon (đường dẫn ảnh)</label>
+                    <input asp-for="Icon" class="form-control" type="text" />
+                    <span asp-validation-for="Icon" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Position" class="control-label">Vị trí</label>
+                    <input asp-for="Position" class="form-control" type="number" min="0" />
+                    <span asp-validation-for="Position" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="ParentId" class="control-label">Danh mục cha</label>
+                    <select asp-for="ParentId" class="form-control" asp-items="@(ViewData["ParentList"] as SelectList)"><option value="">-- Không có (danh mục gốc) --</option></select>
+                    <span asp-validation-for="ParentId" class="text-danger"></span>
+                </div>
+                <p class="text-muted mb-2">Muốn danh mục tự gom sản phẩm theo hãng hoặc theo loại thì điền ô tương ứng bên dưới (điền cả hai thì gom sản phẩm khớp một trong hai). Nếu không cần thì để trống.</p>
+                <partial name="_BrandType" />
+                <div class="form-group form-check">
+                    <label class="form-check-label"><input class="form-check-input" asp-for="IsActive" /> Hiện</label>
+                </div>
+                        <div class="form-group">
+                            <input type="submit" value="Lưu" class="btn btn-primary" />
+                            <a asp-action="Index" class="btn btn-default">Quay lại</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>

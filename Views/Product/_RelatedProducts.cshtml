@@ -1,0 +1,59 @@
+@using System.Text.RegularExpressions
+@model List<TbProduct>
+@functions {
+    // Bỏ phần lặp lại ở mọi tên ("[Cọc trước]", "- Chính hãng ...", "- HAKUDA"); tên đầy đủ vẫn hiện khi rê chuột
+    static string ShortTitle(string title)
+    {
+        string s = Regex.Replace(title ?? "", @"^\s*\[Cọc trước\]\s*|\s+[-–]\s+HAKUDA\s*$", "", RegexOptions.IgnoreCase);
+        s = Regex.Replace(s, @"\s*[-–]\s+(Mô hình\s+)?(Gundam\s+)?Chính hãng\b.*$", "", RegexOptions.IgnoreCase).Trim();
+        return s.Length > 0 ? s : title;
+    }
+}
+@{
+    // Danh mục của sản phẩm đang xem, dùng cho nút "Xem tất cả"
+    var category = ViewData["Category"] as TbProductCategory;
+}
+<section class="related" aria-labelledby="related-title">
+    <h2 class="related-title" id="related-title">Sản phẩm liên quan</h2>
+    <ul class="related-list">
+        @foreach (var item in Model)
+        {
+            string url = Function.ProductUrl(item.Alias, item.ProductId);
+            int percent = Function.DiscountPercent(item.Price, item.PriceSale);
+            bool soldOut = !item.IsPreOrder && (item.Quantity ?? 0) <= 0;
+            <li class="related-item @(soldOut ? "is-soldout" : "")">
+                <a class="related-image" href="@url" tabindex="-1" aria-hidden="true">
+                    <img src="@item.Image" alt="" width="160" height="160" loading="lazy" />
+                </a>
+                <div class="related-info">
+                    <a class="related-name" href="@url" title="@item.Title">@ShortTitle(item.Title)</a>
+                    <div class="related-price">
+                        <span class="related-now">@Function.FormatPrice(Function.EffectivePrice(item.Price, item.PriceSale))</span>
+                        @if (percent > 0)
+                        {
+                            <span class="related-old">@Function.FormatPrice(item.Price)</span>
+                            <span class="related-percent">-@(percent)%</span>
+                        }
+                    </div>
+                    @if (soldOut || item.IsPreOrder)
+                    {
+                        <span class="related-status">@(soldOut ? "Hết hàng" : "Hàng đặt trước")</span>
+                    }
+                </div>
+                @if (!soldOut)
+                {
+                    <form class="related-cart" method="post" action="/gio-hang/them">
+                        <input type="hidden" name="id" value="@item.ProductId" />
+                        <button type="submit" title="Thêm vào giỏ" aria-label="Thêm @item.Title vào giỏ">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                        </button>
+                    </form>
+                }
+            </li>
+        }
+    </ul>
+    @if (category is { IsActive: true })
+    {
+        <a class="related-more" href="/collection/@category.Alias">Xem tất cả @category.Title</a>
+    }
+</section>

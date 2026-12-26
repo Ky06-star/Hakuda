@@ -1,0 +1,85 @@
+@model TbAccount
+@{
+    bool isNew = Model.AccountId == 0;
+    bool isSelf = ViewBag.IsSelf;
+    ViewData["Title"] = isNew ? "Thêm tài khoản" : "Sửa tài khoản";
+}
+<div class="content-wrapper">
+    <section class="content-header"><div class="container-fluid"><h1>@ViewData["Title"] @if (!isNew) { <small class="text-muted">@Model.Username</small> }</h1></div></section>
+    <section class="content"><div class="container-fluid">
+        @if (TempData["AccMsg"] != null)
+        {
+            <div class="alert alert-info">@TempData["AccMsg"]</div>
+        }
+        <div class="row">
+            <div class="@(isNew ? "col-lg-8" : "col-lg-7")">
+                <div class="card">
+                    <div class="card-header"><h3 class="card-title">Thông tin</h3></div>
+                    <form method="post" action="@(isNew ? "/Admin/Accounts/Create" : "/Admin/Accounts/Edit/" + Model.AccountId)">
+                        @Html.AntiForgeryToken()
+                        <div class="card-body">
+                            @if (ViewBag.Error != null)
+                            {
+                                <div class="alert alert-danger" role="alert">@ViewBag.Error</div>
+                            }
+                            @if (isNew)
+                            {
+                                <div class="form-group"><label for="a-user">Tên đăng nhập</label><input id="a-user" name="username" value="@Model.Username" maxlength="50" class="form-control" autocomplete="off" required /><small class="form-text text-muted">Không đổi được sau khi tạo.</small></div>
+                            }
+                            <div class="form-group"><label for="a-name">Họ và tên</label><input id="a-name" name="fullName" value="@Model.FullName" maxlength="50" class="form-control" autocomplete="off" required /></div>
+                            <div class="form-row">
+                                <div class="form-group col-md-6"><label for="a-email">Email</label><input id="a-email" type="email" name="email" value="@Model.Email" maxlength="50" class="form-control" autocomplete="off" /></div>
+                                <div class="form-group col-md-6"><label for="a-phone">Số điện thoại</label><input id="a-phone" type="tel" name="phone" value="@Model.Phone" maxlength="15" class="form-control" autocomplete="off" /></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="a-role">Vai trò</label>
+                                <select id="a-role" name="roleId" class="form-control" disabled="@isSelf">
+                                    @foreach (TbRole r in ViewBag.Roles)
+                                    {
+                                        <option value="@r.RoleId" selected="@(Model.RoleId == r.RoleId)">@(r.Description ?? r.RoleName)</option>
+                                    }
+                                </select>
+                                <small class="form-text text-muted">@(isSelf ? "Bạn không thể đổi vai trò của chính mình." : "Quản trị: toàn bộ trang quản trị. Quản lý: chỉ xử lý đơn hàng. Khách hàng: chỉ mua hàng.")</small>
+                            </div>
+                            @if (isNew)
+                            {
+                                <div class="form-row">
+                                    <div class="form-group col-md-6"><label for="a-pass">Mật khẩu (ít nhất @PasswordHelper.MinLength ký tự)</label><input id="a-pass" type="password" name="password" minlength="@PasswordHelper.MinLength" class="form-control" autocomplete="new-password" required /></div>
+                                    <div class="form-group col-md-6"><label for="a-again">Nhập lại mật khẩu</label><input id="a-again" type="password" name="confirmPassword" class="form-control" autocomplete="new-password" required /></div>
+                                </div>
+                            }
+                        </div>
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">@(isNew ? "Tạo tài khoản" : "Lưu")</button>
+                            <a href="/Admin/Accounts" class="btn btn-default">Quay lại</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            @if (!isNew)
+            {
+                <div class="col-lg-5">
+                    <div class="card">
+                        <div class="card-header"><h3 class="card-title">@(isSelf ? "Đổi mật khẩu" : "Đặt lại mật khẩu")</h3></div>
+                        <form method="post" action="/Admin/Accounts/ResetPassword/@Model.AccountId">
+                            @Html.AntiForgeryToken()
+                            <div class="card-body">
+                                @if (ViewBag.PasswordError != null)
+                                {
+                                    <div class="alert alert-danger" role="alert">@ViewBag.PasswordError</div>
+                                }
+                                @if (isSelf)
+                                {
+                                    <div class="form-group"><label for="a-old">Mật khẩu hiện tại</label><input id="a-old" type="password" name="currentPassword" class="form-control" autocomplete="current-password" required /></div>
+                                }
+                                <div class="form-group"><label for="a-pass">Mật khẩu mới (ít nhất @PasswordHelper.MinLength ký tự)</label><input id="a-pass" type="password" name="password" minlength="@PasswordHelper.MinLength" class="form-control" autocomplete="new-password" required /></div>
+                                <div class="form-group mb-0"><label for="a-again">Nhập lại mật khẩu mới</label><input id="a-again" type="password" name="confirmPassword" class="form-control" autocomplete="new-password" required /></div>
+                            </div>
+                            <div class="card-footer"><button type="submit" class="btn btn-primary">Đổi mật khẩu</button></div>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    </div></section>
+</div>

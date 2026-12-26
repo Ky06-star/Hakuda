@@ -1,0 +1,13 @@
+/* Bộ ảnh ở trang chi tiết sản phẩm, bổ sung cho product_style.scss.css của giao diện */
+.gallery-top { border: 1px solid #e4e4e4; border-radius: 10px; }
+.gallery-thumbs .swiper-slide { max-width: none; border-radius: 6px; overflow: hidden; }
+.gallery-thumbs .swiper-slide.swiper-slide-thumb-active { border-color: #000; }
+.gallery-thumbs .swiper-button-lock { display: none; }
+
+@media (min-width: 992px) {
+    /* Cột ảnh nhỏ cao bằng ảnh lớn */
+    .product-image-block .gallery-top { margin-bottom: 0 !important; }
+    .gallery-thumbs { padding: 0; }
+    .gallery-thumbs .swiper-slide .p-100 { padding-bottom: 0; }
+    .gallery-thumbs .swiper-button-next, .gallery-thumbs .swiper-button-prev { left: 50% !important; right: auto; margin-left: -12px; }
+}

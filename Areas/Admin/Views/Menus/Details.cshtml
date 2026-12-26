@@ -1,0 +1,42 @@
+@model Hakuda.Models.TbMenu
+@{
+    ViewData["Title"] = "Chi tiết";
+}
+
+<div class="content-wrapper">
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6"><h1>Chi tiết menu</h1></div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="/Admin">Home</a></li>
+                        <li class="breadcrumb-item active">menu</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="content">
+        <div class="container-fluid">
+            <div class="card">
+                <div class="card-header"><h3 class="card-title">Chi tiết menu</h3></div>
+                <div class="card-body">
+                    <dl class="row">
+                    <dt class="col-sm-3">Tiêu đề</dt><dd class="col-sm-9">@Model.Title</dd>
+                    <dt class="col-sm-3">Alias (đường dẫn, bỏ trống để tự sinh)</dt><dd class="col-sm-9">@Model.Alias</dd>
+                    <dt class="col-sm-3">Mô tả</dt><dd class="col-sm-9">@Model.Description</dd>
+                    <dt class="col-sm-3">Cấp</dt><dd class="col-sm-9">@Model.Levels</dd>
+                    <dt class="col-sm-3">Menu cha (MenuId)</dt><dd class="col-sm-9">@Model.ParentId</dd>
+                    <dt class="col-sm-3">Vị trí</dt><dd class="col-sm-9">@Model.Position</dd>
+                    <dt class="col-sm-3">Hiện</dt><dd class="col-sm-9"><input type="checkbox" disabled checked="@Model.IsActive" /></dd>
+                    </dl>
+                </div>
+                <div class="card-footer">
+                    <a asp-action="Edit" asp-route-id="@Model.MenuId" class="btn btn-primary">Sửa</a>
+                    <a asp-action="Index" class="btn btn-default">Quay lại</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

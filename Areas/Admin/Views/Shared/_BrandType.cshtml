@@ -1,0 +1,25 @@
+@model Hakuda.Models.IBrandType
+@* Ô nhập Thương hiệu và Loại sản phẩm của form danh mục (form sản phẩm dùng Products/_ProductGroup.cshtml).
+   Chọn từ gợi ý (các giá trị đã có) hoặc gõ giá trị mới. *@
+<div class="form-group">
+    <label asp-for="Brand" class="control-label">Thương hiệu</label>
+    <input asp-for="Brand" class="form-control" type="text" list="brand-list" autocomplete="off" placeholder="Chọn hoặc gõ thương hiệu mới" />
+    <datalist id="brand-list">
+        @foreach (var b in (List<string>)ViewBag.Brands)
+        {
+            <option value="@b"></option>
+        }
+    </datalist>
+    <span asp-validation-for="Brand" class="text-danger"></span>
+</div>
+<div class="form-group">
+    <label asp-for="ProductType" class="control-label">Loại sản phẩm</label>
+    <input asp-for="ProductType" class="form-control" type="text" list="type-list" autocomplete="off" placeholder="Chọn hoặc gõ loại mới" />
+    <datalist id="type-list">
+        @foreach (var t in (List<string>)ViewBag.ProductTypes)
+        {
+            <option value="@t"></option>
+        }
+    </datalist>
+    <span asp-validation-for="ProductType" class="text-danger"></span>
+</div>

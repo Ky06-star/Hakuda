@@ -1,0 +1,160 @@
+@model Hakuda.Models.TbOrder
+@using Hakuda.Models
+@using Hakuda.Utilities
+@using Microsoft.Extensions.Options
+@inject IOptions<PaymentOptions> PayOptions
+@{
+    ViewData["Title"] = "Đơn hàng " + Model.Code + " - HAKUDA";
+    var pay = PayOptions.Value;
+    bool isNew = Context.Request.Query["new"] == "1";
+    int amount = Model.TotalAmount ?? 0;
+    int fee = Model.ShippingFee ?? 0;
+    bool prepaid = Model.PaymentMethod == "BANK";
+    bool waiting = Model.AwaitingPayment;
+    bool cancelled = Model.OrderStatusId == 5;
+    bool success = !waiting && !cancelled && (isNew || (prepaid && Model.OrderStatusId == 1));
+}
+<section class="main-cart-page">
+    <div class="container ck ck-order">
+        @if (waiting || success)
+        {
+            <div class="ck-head">
+                <p class="ck-title">Đơn hàng <span class="ck-code">@Model.Code</span></p>
+                <partial name="_CheckoutSteps" model="@(waiting ? 2 : 4)" />
+            </div>
+        }
+        @if (waiting)
+        {
+            <div class="ck-status wait">
+                <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500" /><path d="M12 7.500V12l3 2" /></svg></span>
+                <div>
+                    <h1 class="ck-title">Đơn hàng đang chờ thanh toán</h1>
+                    <p>Bạn chưa đặt hàng thành công. Hãy quét mã QR để chuyển khoản, đơn sẽ được đặt ngay khi shop xác nhận đã nhận được tiền.</p>
+                </div>
+            </div>
+        }
+        else if (cancelled)
+        {
+            <div class="ck-status off">
+                <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg></span>
+                <div>
+                    <h1 class="ck-title">Đơn hàng <span class="ck-code">@Model.Code</span> đã bị hủy</h1>
+                    @if (prepaid)
+                    {
+                        <p>Nếu bạn đã chuyển tiền cho đơn này, vui lòng <a href="/lien-he"><strong>liên hệ với shop</strong></a> và gửi kèm mã đơn.</p>
+                    }
+                </div>
+            </div>
+        }
+        else if (success)
+        {
+            <div class="ck-status ok">
+                <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.500 12.500 10 17l8.500-9.500" /></svg></span>
+                <div>
+                    <h1 class="ck-title">Đặt hàng thành công!</h1>
+                    <p>Cảm ơn <strong>@Model.CustomerName</strong>. HAKUDA sẽ liên hệ qua số @Model.Phone để xác nhận đơn.</p>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="ck-head"><h1 class="ck-title">Đơn hàng <span class="ck-code">@Model.Code</span></h1></div>
+        }
+
+        <div class="ck-grid">
+            <div>
+                <section class="ck-panel">
+                    <h2 class="ck-heading">Thông tin đơn hàng</h2>
+                    <dl class="ck-info">
+                        <dt>Khách hàng</dt><dd>@Model.CustomerName</dd>
+                        <dt>Số điện thoại</dt><dd>@Model.Phone</dd>
+                        <dt>Địa chỉ</dt><dd>@Model.Address</dd>
+                        <dt>Ngày đặt</dt><dd>@(Model.CreatedDate?.ToString("dd/MM/yyyy HH:mm"))</dd>
+                        <dt>Trạng thái</dt><dd>@Model.StatusName</dd>
+                        <dt>Thanh toán</dt>
+                        <dd>
+                            @(prepaid ? "Chuyển khoản VietQR" : "Khi nhận hàng (COD)")
+                            <span class="ck-state @(Model.IsPaid ? "paid" : "")">@(Model.IsPaid ? "Đã thanh toán" : "Chưa thanh toán")</span>
+                        </dd>
+                    </dl>
+                </section>
+                <section class="ck-panel">
+                    <h2 class="ck-heading">Sản phẩm</h2>
+                    <ul class="ck-mini">
+                        @foreach (var d in Model.TbOrderDetails)
+                        {
+                            <li>
+                                <span class="ck-thumb">@if (!string.IsNullOrEmpty(d.Product?.Image)) { <img src="@d.Product.Image" width="60" height="60" alt="" /> }</span>
+                                <span><span class="ck-name">@(d.Product?.Title ?? "Sản phẩm không còn bán")</span><span class="ck-muted ck-small">@Function.FormatPrice((int?)d.Price)₫ × @d.Quantity</span></span>
+                                <span class="ck-price">@Function.FormatPrice((int?)(d.Price * d.Quantity))₫</span>
+                            </li>
+                        }
+                    </ul>
+                    <dl class="ck-rows">
+                        <div><dt>Phí vận chuyển</dt><dd>@(fee > 0 ? Function.FormatPrice(fee) + "₫" : "Miễn phí")</dd></div>
+                        <div class="total"><dt>Tổng cộng</dt><dd>@Function.FormatPrice(amount)₫</dd></div>
+                    </dl>
+                </section>
+            </div>
+            <aside class="ck-side">
+                @if (waiting)
+                {
+                    <div class="ck-panel ck-qr">
+                        <h2 class="ck-heading">Quét mã để chuyển khoản</h2>
+                        <img src="@Function.VietQrUrl(pay, amount, Model.Code)" width="300" height="355" alt="Mã VietQR chuyển khoản @Function.FormatPrice(amount)₫ cho đơn @Model.Code" />
+                        <dl class="ck-bank">
+                            <div><dt>Ngân hàng</dt><dd>@pay.BankId</dd></div>
+                            <div><dt>Chủ tài khoản</dt><dd>@pay.AccountName</dd></div>
+                            <div><dt>Số tài khoản</dt><dd>@pay.AccountNo</dd></div>
+                            <div><dt>Số tiền</dt><dd>@Function.FormatPrice(amount)₫</dd></div>
+                            <div><dt>Nội dung</dt><dd class="code">@Model.Code</dd><dd><button type="button" class="ck-copy" data-copy="@Model.Code" aria-label="Sao chép mã đơn hàng">Sao chép</button></dd></div>
+                        </dl>
+                        <div id="pay-wait" class="ck-waiting" data-url="/don-hang/@Model.Code/trang-thai" data-done="/don-hang/@Model.Code?new=1" role="status">
+                            <span class="spin"></span>
+                            <div>
+                                <strong>Đang chờ shop xác nhận thanh toán…</strong><br />
+                                Vui lòng giữ nguyên nội dung chuyển khoản. Trang sẽ tự cập nhật; nếu cần đóng trang, bạn hãy lưu lại đường dẫn này và mở lại bằng số điện thoại đặt hàng để xem kết quả.
+                            </div>
+                        </div>
+                        @if (ViewBag.CanCancel == true)
+                        {
+                            <form method="post" action="/don-hang/@Model.Code/huy" class="ck-form ck-after" onsubmit="return confirm('Chỉ hủy khi bạn CHƯA chuyển tiền. Hủy đơn này và đưa sản phẩm trở lại giỏ hàng?')">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="ck-link">Hủy và quay lại giỏ hàng</button>
+                            </form>
+                        }
+                    </div>
+                    <script src="/assets/js/order-payment.js" asp-append-version="true"></script>
+                }
+                else
+                {
+                    <div class="ck-panel">
+                        <h2 class="ck-heading">@(cancelled ? "Tiếp tục mua sắm" : "Thanh toán")</h2>
+                        @if (cancelled)
+                        {
+                            <p>Bạn có thể đặt lại sản phẩm bất cứ lúc nào.</p>
+                        }
+                        else if (Model.IsPaid)
+                        {
+                            <p>Shop đã nhận được <strong>@Function.FormatPrice(amount)₫</strong>. Cảm ơn bạn!</p>
+                        }
+                        else
+                        {
+                            <p>Bạn sẽ thanh toán <strong>@Function.FormatPrice(amount)₫</strong> cho nhân viên giao hàng khi nhận hàng.</p>
+                        }
+                        <a href="/collection/all" class="ck-btn" style="margin-top:18px">Tiếp tục mua sắm</a>
+                        @if (Context.Session.GetInt32("CustomerId") != null)
+                        {
+                            <a href="/tai-khoan/don-hang" class="ck-btn line">Đơn hàng của tôi</a>
+                        }
+                    </div>
+                }
+            </aside>
+        </div>
+    </div>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/breadcrumb_style.scss.css" />
+    <link rel="stylesheet" href="/assets/css/checkout.css" asp-append-version="true" />
+}

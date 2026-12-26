@@ -1,0 +1,51 @@
+@model List<TbOrder>
+@{
+    ViewData["Title"] = "Đơn hàng của tôi - HAKUDA";
+}
+<section class="main-cart-page">
+    <div class="container ck">
+        <div class="ck-account">
+            <partial name="_AccountNav" model='"orders"' />
+            <div>
+                @if (Model.Count == 0)
+                {
+                    <div class="ck-panel ck-none">
+                        <h2 class="ck-heading">Bạn chưa có đơn hàng nào</h2>
+                        <p class="ck-muted">Các đơn đặt khi đã đăng nhập sẽ hiện ở đây.</p>
+                        <a href="/collection/all" class="ck-btn ck-save">Xem sản phẩm</a>
+                    </div>
+                }
+                @foreach (var o in Model)
+                {
+                    var first = o.TbOrderDetails.FirstOrDefault();
+                    int others = o.TbOrderDetails.Count - 1;
+                    <article class="ck-panel ck-ord">
+                        <div class="ck-ord-head">
+                            <div><strong>@o.Code</strong> <span class="ck-muted ck-small">@(o.CreatedDate?.ToString("dd/MM/yyyy HH:mm"))</span></div>
+                            <span class="ck-state @(o.OrderStatusId == 5 ? "off" : o.AwaitingPayment ? "" : "paid")">@o.StatusName</span>
+                        </div>
+                        <div class="ck-ord-body">
+                            <span class="ck-thumb">@if (!string.IsNullOrEmpty(first?.Product?.Image)) { <img src="@first.Product.Image" width="60" height="60" alt="" /> }</span>
+                            <div>
+                                <span class="ck-name">@(first?.Product?.Title ?? "Sản phẩm không còn bán")</span>
+                                <span class="ck-muted ck-small">Số lượng: @(first?.Quantity ?? 0)@(others > 0 ? $" và {others} sản phẩm khác" : "")</span>
+                            </div>
+                            <div class="ck-ord-sum">
+                                <span class="ck-sum">@Function.FormatPrice(o.TotalAmount)₫</span>
+                                <span class="ck-muted ck-small">@(o.IsPaid ? "Đã thanh toán" : o.PaymentMethod == "BANK" ? "Chưa thanh toán" : "Trả khi nhận hàng")</span>
+                            </div>
+                            <a href="/don-hang/@o.Code" class="ck-btn @(o.AwaitingPayment ? "" : "line")" aria-label="@(o.AwaitingPayment ? "Thanh toán" : "Xem") đơn @o.Code">@(o.AwaitingPayment ? "Thanh toán" : "Xem đơn")</a>
+                        </div>
+                    </article>
+                }
+                <partial name="_Pager" model="Tuple.Create((int)ViewBag.Page, (int)ViewBag.TotalPages)" />
+                <p class="ck-after">Đơn đặt khi chưa đăng nhập? <a href="/tra-cuu-don"><strong>Tra cứu bằng mã đơn</strong></a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/breadcrumb_style.scss.css" />
+    <link rel="stylesheet" href="/assets/css/checkout.css" asp-append-version="true" />
+}

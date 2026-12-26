@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "File Manager";
+}
+<div class="content-wrapper">
+    <section class="content-header"><div class="container-fluid"><h1>Quản lý file</h1></div></section>
+    <section class="content"><div class="container-fluid"><div id="elfinder"></div></div></section>
+</div>
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/themes/base/jquery-ui.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/elfinder/2.1.64/css/elfinder.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/elfinder/2.1.64/css/theme.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/elfinder/2.1.64/js/elfinder.min.js"></script>
+    <script src="/assets/js/admin-files.js" asp-append-version="true"></script>
+}

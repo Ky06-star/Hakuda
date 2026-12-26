@@ -1,0 +1,39 @@
+@model List<TbBlog>
+@{
+    ViewData["Title"] = "Tin tức - HAKUDA";
+}
+<div class="blog_wrapper layout-blog">
+    <div class="container">
+        <div class="row">
+            <div class="right-content col-lg-12 col-12">
+                <section class="list-blogs blog-main listmain_blog clearfix">
+                    <div class="row">
+                        @foreach (var item in Model)
+                        {
+                            string sUrl = Function.BlogUrl(item.Alias, item.BlogId);
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="item_blog_index">
+                                    <a class="image-blog" href="@sUrl" title="@item.Title">
+                                        <img width="800" height="500" src="@item.Image" alt="@item.Title" class="img-responsive" />
+                                        <p class="update_date clearfix"><span class="day_art">@(item.CreatedDate?.ToString("dd-MM-yyyy"))</span></p>
+                                    </a>
+                                    <div class="blog_content">
+                                        <h3><a href="@sUrl" title="@item.Title">@item.Title</a></h3>
+                                        <p class="blog_description">@Function.Truncate(item.Description, 140)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    <partial name="_Pager" model="@(new Tuple<int, int>((int)ViewBag.Page, (int)ViewBag.TotalPages))" />
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/breadcrumb_style.scss.css" />
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/blog_article_style.scss.css" />
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/sidebar_style.scss.css" />
+}

@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="vi">
+	<head>
+
+		<meta charset="UTF-8" />
+		<meta name="theme-color" content="#b42525" />
+		<meta name='revisit-after' content='2 days' />
+		<meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0">	
+		<meta name="robots" content="noodp,index,follow" />
+		<title>@(ViewData["Title"] ?? "HAKUDA - Hobby Store")</title>
+		<link rel="icon" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/favicon.png" type="image/x-icon" />
+		<link rel="preload" as="script" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/jquery.js" />
+		<script src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/jquery.js" type="text/javascript"></script>
+		<link rel="preload" as="script" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/swiper.js" />
+		<script src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/swiper.js" type="text/javascript"></script>
+		<link rel="preload" as="script" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/lazy.js" />
+		<script src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/lazy.js" type="text/javascript"></script>
+		<script type="text/javascript" src="/assets/js/inline-1.js"></script>
+		<style>
+	:root {
+		--mainColor: #b42525;
+		--subColor: #000000;
+		--textColor: #000000;
+		--topHeader:#000000;
+		--bgHeader:#ffffff;
+		--topHeader2:#000000;
+		--bgFlash:linear-gradient(to right, #1a1a1a, #2c2c2c);
+		--gutter:30px;
+	}
+	/* Các trang con không có breadcrumb và tiêu đề: chừa khoảng cách với menu */
+	.layout-collection, .page, .main-cart-page, .layout-blog, .layout-article, .layout-product, .layout-contact, .page_login {
+		padding-top: 20px;
+	}
+	/* Menu ngang có 8 mục: thu nhỏ theo bề rộng màn hình để mục cuối không bị cắt */
+	@@media (min-width: 992px) {
+		header .header-mid #nav .nav-item > a { font-size: clamp(12px, 1.3vw, 18px); padding: 7px clamp(6px, .7vw, 11px); }
+		header .header-mid #nav .nav-item:not(.last-child) { margin-right: clamp(3px, .5vw, 8px); }
+	}
+</style>
+<link rel="preload" as='style' type="text/css" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/main.scss.css">
+<link rel="preload" as='style'  type="text/css" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/index.scss.css">
+
+<link rel="preload" as='style'  type="text/css" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/bootstrap-4-3-min.css">
+<link rel="preload" as='style'  type="text/css" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/quickviews_popup_cart.scss.css">
+<link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/bootstrap-4-3-min.css">
+<link href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/main.scss.css" rel="stylesheet" type="text/css" media="all" />	
+
+<link href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/index.scss.css" rel="stylesheet" type="text/css" media="all" />
+
+
+<link href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/style_page.scss.css" rel="stylesheet" type="text/css" media="all" />
+
+
+
+
+
+
+
+
+<link href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/quickviews_popup_cart.scss.css" rel="stylesheet" type="text/css" media="all" />
+
+
+		<script src="/assets/js/layout-head.js" asp-append-version="true"></script>
+	<link href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/appbulk-available-notice.css" rel="stylesheet" type="text/css" media="all" />
+@await RenderSectionAsync("Styles", required: false)
+</head>
+	<body>
+		<div class="opacity_menu"></div>
+		<header class="header">
+	<div class="top-header">
+		<div class="top-hea">
+			<div class="top-content">
+				<div class="top-item">100% Chính Hãng</div>
+				<div class="separator"></div>
+				<div class="top-item">Bảo Hành Thiếu Part</div>
+				<div class="separator"></div>
+				<div class="top-item">Giá Tốt Nhất Khi Mua Tại Website</div>
+			</div>
+			<div class="top-content-mobile swiper-container">
+				<div class="swiper-wrapper">
+					<div class="swiper-slide">
+						<div class="top-item">100% Chính Hãng</div>
+					</div>
+					<div class="swiper-slide">
+						<div class="top-item">Bảo Hành Thiếu Part</div>
+					</div>
+					<div class="swiper-slide">
+						<div class="top-item">Giá Tốt Nhất Khi Mua Tại Website</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="container">
+			<div class="row">
+				<div class="col-xl-2 col-lg-2 col-md-12 col-sm-12 col-xs-12 col-12 header-logo">
+					<button class="menu-icon" aria-label="Menu" id="btn-menu-mobile" title="Menu">
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <line y1="4.5" x2="24" y2="4.5" stroke="#fff"></line> <line y1="11.5" x2="24" y2="11.5" stroke="#fff"></line> <line y1="19.5" x2="24" y2="19.5" stroke="#fff"></line> </svg>
+					</button>
+					<a href="/" class="logo-wrapper" title="HAKUDA - Hobby Store"><img class="lazyload" width="200" height="75" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsQAAA7EAZUrDhsAAAANSURBVBhXYzh8+PB/AAffA0nNPuCLAAAAAElFTkSuQmCC" data-src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/logo.png" alt="HAKUDA - Hobby Store"/></a>
+				</div>
+				<div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 col-xs-12 col-12">
+					<div class="list-top-item header_tim_kiem">
+						<form action="/tim-kiem" method="get" class="header-search-form input-group search-bar" role="search">
+							<div class="box-search">
+								<input type="text" name="query" required class="input-group-field auto-search search-auto form-control" placeholder="Bạn muốn tìm gì?" autocomplete="off">
+								<input type="hidden" name="type" value="product">
+								<button type="submit" class="btn icon-fallback-text" aria-label="Tìm kiếm" title="Tìm kiếm">
+									<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M14.1404 13.4673L19.852 19.1789C20.3008 19.6276 19.6276 20.3008 19.1789 19.852L13.4673 14.1404C12.0381 15.4114 10.1552 16.1835 8.09176 16.1835C3.6225 16.1835 0 12.5613 0 8.09176C0 3.6225 3.62219 0 8.09176 0C12.561 0 16.1835 3.62219 16.1835 8.09176C16.1835 10.1551 15.4115 12.038 14.1404 13.4673ZM0.951972 8.09176C0.951972 12.0356 4.14824 15.2316 8.09176 15.2316C12.0356 15.2316 15.2316 12.0353 15.2316 8.09176C15.2316 4.14797 12.0353 0.951972 8.09176 0.951972C4.14797 0.951972 0.951972 4.14824 0.951972 8.09176Z" fill="#222"></path> </svg>
+								</button>
+							</div>
+							<div class="search-suggest">
+							<div class="item-suggest">
+							<div class="search-title">
+								<div class="icon_search">
+									<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M14.1404 13.4673L19.852 19.1789C20.3008 19.6276 19.6276 20.3008 19.1789 19.852L13.4673 14.1404C12.0381 15.4114 10.1552 16.1835 8.09176 16.1835C3.6225 16.1835 0 12.5613 0 8.09176C0 3.6225 3.62219 0 8.09176 0C12.561 0 16.1835 3.62219 16.1835 8.09176C16.1835 10.1551 15.4115 12.038 14.1404 13.4673ZM0.951972 8.09176C0.951972 12.0356 4.14824 15.2316 8.09176 15.2316C12.0356 15.2316 15.2316 12.0353 15.2316 8.09176C15.2316 4.14797 12.0353 0.951972 8.09176 0.951972C4.14797 0.951972 0.951972 4.14824 0.951972 8.09176Z" fill="#fff"></path> </svg>
+								</div>
+								<span>Vui Lòng Nhập Từ Khóa Vào Ô Tìm Kiếm</span>
+							</div>
+							<span class="title_no_mis">ĐỪNG BỎ LỠ</span>
+							<div class="search-list">
+								       <div class="product-smart">
+	<div class="product-info">
+		<a class="product-name" href="/product/mo-hinh-lap-rap-mnp-xh21-hoac-khu-benh-chinh-hang-motor-nuclear-hakuda-216.html" title="M&#244; h&#236;nh lắp r&#225;p MNP-XH21 HOẮC KHỨ BỆNH - Ch&#237;nh h&#227;ng Motor Nuclear - HAKUDA">M&#244; h&#236;nh lắp r&#225;p MNP-XH21 HOẮC KHỨ BỆNH - Ch&#237;nh h&#227;ng Motor Nuclear - HAKUDA</a>
+		
+		<span class="price">1.200.000</span>
+		<span class="compare-price">1.500.000</span>
+		
+	</div>
+	<a class="image_thumb" href="/product/mo-hinh-lap-rap-mnp-xh21-hoac-khu-benh-chinh-hang-motor-nuclear-hakuda-216.html" title="M&#244; h&#236;nh lắp r&#225;p MNP-XH21 HOẮC KHỨ BỆNH - Ch&#237;nh h&#227;ng Motor Nuclear - HAKUDA">
+		<img width="480" height="480" class="lazyload image1" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsQAAA7EAZUrDhsAAAANSURBVBhXYzh8+PB/AAffA0nNPuCLAAAAAElFTkSuQmCC"  data-src="/assets/images/product/66474c72-8253-4dc9-aae3-f6b33a0f4e40.jpg" alt="M&#244; h&#236;nh lắp r&#225;p MNP-XH21 HOẮC KHỨ BỆNH - Ch&#237;nh h&#227;ng Motor Nuclear - HAKUDA">
+	</a>
+</div>   <div class="product-smart">
+	<div class="product-info">
+		<a class="product-name" href="/product/mo-hinh-lap-rap-mnp-xh05w-trieu-van-white-hakuda-213.html" title="M&#244; h&#236;nh lắp r&#225;p MNP-XH05W Triệu V&#226;n White - HAKUDA">M&#244; h&#236;nh lắp r&#225;p MNP-XH05W Triệu V&#226;n White - HAKUDA</a>
+		
+		<span class="price">2.640.000</span>
+		<span class="compare-price">3.300.000</span>
+		
+	</div>
+	<a class="image_thumb" href="/product/mo-hinh-lap-rap-mnp-xh05w-trieu-van-white-hakuda-213.html" title="M&#244; h&#236;nh lắp r&#225;p MNP-XH05W Triệu V&#226;n White - HAKUDA">
+		<img width="480" height="480" class="lazyload image1" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsQAAA7EAZUrDhsAAAANSURBVBhXYzh8+PB/AAffA0nNPuCLAAAAAElFTkSuQmCC"  data-src="/assets/images/product/72821965-4625-4f68-8201-741e788a7ff8.jpg" alt="M&#244; h&#236;nh lắp r&#225;p MNP-XH05W Triệu V&#226;n White - HAKUDA">
+	</a>
+</div>   <div class="product-smart">
+	<div class="product-info">
+		<a class="product-name" href="/product/mo-hinh-lap-rap-sc-011-thunderstorms-mordred-chinh-hang-snaa-hakuda-212.html" title="M&#244; h&#236;nh lắp r&#225;p SC-011 Thunderstorms Mordred - Ch&#237;nh h&#227;ng SNAA - HAKUDA">M&#244; h&#236;nh lắp r&#225;p SC-011 Thunderstorms Mordred - Ch&#237;nh h&#227;ng SNAA - HAKUDA</a>
+		
+		<span class="price">384.000</span>
+		<span class="compare-price">480.000</span>
+		
+	</div>
+	<a class="image_thumb" href="/product/mo-hinh-lap-rap-sc-011-thunderstorms-mordred-chinh-hang-snaa-hakuda-212.html" title="M&#244; h&#236;nh lắp r&#225;p SC-011 Thunderstorms Mordred - Ch&#237;nh h&#227;ng SNAA - HAKUDA">
+		<img width="480" height="480" class="lazyload image1" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsQAAA7EAZUrDhsAAAANSURBVBhXYzh8+PB/AAffA0nNPuCLAAAAAElFTkSuQmCC"  data-src="/assets/images/product/0a05f70c-fe3e-4a6e-9b88-361e1c851875.jpg" alt="M&#244; h&#236;nh lắp r&#225;p SC-011 Thunderstorms Mordred - Ch&#237;nh h&#227;ng SNAA - HAKUDA">
+	</a>
+</div>   <div class="product-smart">
+	<div class="product-info">
+		<a class="product-name" href="/product/mo-hinh-lap-rap-model-kit-soskill-eva-unit-01-clear-color-version-phien-ban-limited-hakuda-211.html" title="M&#244; h&#236;nh lắp r&#225;p Model kit SOSKILL EVA Unit-01 Clear Color Version (Phi&#234;n bản Limited) - HAKUDA">M&#244; h&#236;nh lắp r&#225;p Model kit SOSKILL EVA Unit-01 Clear Color Version (Phi&#234;n bản Limited) - HAKUDA</a>
+		
+		<span class="price">680.000</span>
+		<span class="compare-price">850.000</span>
+		
+	</div>
+	<a class="image_thumb" href="/product/mo-hinh-lap-rap-model-kit-soskill-eva-unit-01-clear-color-version-phien-ban-limited-hakuda-211.html" title="M&#244; h&#236;nh lắp r&#225;p Model kit SOSKILL EVA Unit-01 Clear Color Version (Phi&#234;n bản Limited) - HAKUDA">
+		<img width="480" height="480" class="lazyload image1" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsQAAA7EAZUrDhsAAAANSURBVBhXYzh8+PB/AAffA0nNPuCLAAAAAElFTkSuQmCC"  data-src="/assets/images/product/5ce3ab56-02cb-4454-8379-c2bf033d7443.jpg" alt="M&#244; h&#236;nh lắp r&#225;p Model kit SOSKILL EVA Unit-01 Clear Color Version (Phi&#234;n bản Limited) - HAKUDA">
+	</a>
+</div>  
+							</div>
+							</div>
+							
+							</div>
+						</form>
+					</div>
+				</div>
+				<div class="col-xl-6 col-lg-6 box-right">
+					<div class="box-icon-right">
+						<div class="box-menu">
+							<div class="icon_menu">
+								<svg class="svgopen" width="22" height="4" viewBox="0 0 22 4" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="2" fill="black"></circle><circle cx="11" cy="2" r="2" fill="black"></circle><circle cx="20" cy="2" r="2" fill="black"></circle></svg>
+								<svg class="svgclose" width="10" height="10" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.2453 9L17.5302 2.71516C17.8285 2.41741 17.9962 2.01336 17.9966 1.59191C17.997 1.17045 17.8299 0.76611 17.5322 0.467833C17.2344 0.169555 16.8304 0.00177586 16.4089 0.00140366C15.9875 0.00103146 15.5831 0.168097 15.2848 0.465848L9 6.75069L2.71516 0.465848C2.41688 0.167571 2.01233 0 1.5905 0C1.16868 0 0.764125 0.167571 0.465848 0.465848C0.167571 0.764125 0 1.16868 0 1.5905C0 2.01233 0.167571 2.41688 0.465848 2.71516L6.75069 9L0.465848 15.2848C0.167571 15.5831 0 15.9877 0 16.4095C0 16.8313 0.167571 17.2359 0.465848 17.5342C0.764125 17.8324 1.16868 18 1.5905 18C2.01233 18 2.41688 17.8324 2.71516 17.5342L9 11.2493L15.2848 17.5342C15.5831 17.8324 15.9877 18 16.4095 18C16.8313 18 17.2359 17.8324 17.5342 17.5342C17.8324 17.2359 18 16.8313 18 16.4095C18 15.9877 17.8324 15.5831 17.5342 15.2848L11.2453 9Z" fill="currentColor"></path></svg>
+							</div>
+							<div class="box_item_menu">
+								<ul class="ant-dropdown-menu">
+									<li>
+										<span class="anticon">
+											<img width="64" height="64" src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/ttht_page_icon.png" alt="Trung tâm hỗ trợ">
+										</span>
+										<a href="/lien-he" title="Trung tâm hỗ trợ">
+											Trung tâm hỗ trợ
+										</a>
+									</li>
+									<li>
+										<span class="anticon">
+											<img width="64" height="64" src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/skst_page_icon.png" alt="Sự kiện tại store">
+										</span>
+										<a href="/tin-tuc" title="Sự kiện tại store">
+											Sự kiện tại store
+										</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+						<div class="ant-divider-vertical"></div>
+						<div class="box-account">
+							<div class="icon_maps">
+								<svg width="24" height="24" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 0C6.50896 0 0 6.50896 0 14.5C0 22.491 6.50896 29 14.5 29C22.491 29 29 22.491 29 14.5C29 6.50896 22.5063 0 14.5 0ZM14.5 1.06955C21.9104 1.06955 27.9305 7.08957 27.9305 14.5C27.9305 17.7392 26.7845 20.7034 24.8746 23.0258C24.3093 21.1006 23.148 19.3588 21.4979 18.0448C20.2908 17.0669 18.8699 16.3641 17.3419 15.9821C19.2366 14.9737 20.52 12.9721 20.52 10.6802C20.52 7.36459 17.8156 4.66017 14.5 4.66017C11.1844 4.66017 8.47998 7.33404 8.47998 10.6649C8.47998 12.9568 9.76344 14.9584 11.6581 15.9668C10.1301 16.3488 8.70917 17.0516 7.50211 18.0295C5.86723 19.3435 4.69073 21.0854 4.12539 23.0105C2.21549 20.6881 1.06955 17.7239 1.06955 14.4847C1.08483 7.08957 7.10485 1.06955 14.5 1.06955ZM14.5 15.6154C11.765 15.6154 9.54952 13.3999 9.54952 10.6649C9.54952 7.92993 11.765 5.71444 14.5 5.71444C17.235 5.71444 19.4505 7.92993 19.4505 10.6649C19.4505 13.3999 17.235 15.6154 14.5 15.6154ZM14.5 27.9152C10.7871 27.9152 7.42571 26.4025 4.99631 23.9578C5.40885 21.9868 6.52423 20.1839 8.17439 18.8546C9.9315 17.4489 12.1776 16.6697 14.5 16.6697C16.8224 16.6697 19.0685 17.4489 20.8256 18.8546C22.4758 20.1839 23.5911 21.9868 24.0037 23.9578C21.5743 26.4025 18.2129 27.9152 14.5 27.9152Z" fill="black"></path></svg>
+							</div>
+							<div class="content_account">
+								@if (Context.Session.GetInt32("CustomerId") != null)
+{
+    <a href="/tai-khoan/don-hang" title="Tài khoản của @Context.Session.GetString("CustomerName")">Tài khoản</a>
+}
+else
+{
+    <a href="/dang-nhap" title="Đăng nhập">Đăng nhập</a>
+}
+							</div>
+						</div>
+						
+						<div class="header-action_cart">
+							<a href="/gio-hang" class="cart-header" title="Giỏ hàng">
+								<svg width="24" height="24" viewBox="0 0 33 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22.5923 27.9999H4.30586C3.28215 27.9999 2.38467 27.255 2.17432 26.2236L0.0427557 15.4655C-0.0834545 14.8065 0.0708127 14.1476 0.491513 13.6176C0.89819 13.1019 1.51522 12.801 2.17432 12.801H24.7239C25.383 12.801 25.986 13.1019 26.4067 13.6176C26.8133 14.1333 26.9816 14.8065 26.8554 15.4655L24.7239 26.2236C24.5135 27.255 23.616 27.9999 22.5923 27.9999ZM2.17432 13.8038C1.82373 13.8038 1.48717 13.9614 1.24878 14.2479C1.01038 14.5344 0.940254 14.8925 1.01037 15.2506L3.14193 26.0087C3.25412 26.5674 3.74492 26.9828 4.30586 26.9828H22.5923C23.1532 26.9828 23.6441 26.5674 23.7563 26.0087L25.8878 15.2506C25.9579 14.8925 25.8738 14.52 25.6494 14.2479C25.425 13.9757 25.0885 13.8038 24.7239 13.8038H2.17432Z" fill="black"></path><path d="M25.7905 17.5427H1.10938V18.5455H25.7905V17.5427Z" fill="black"></path><path d="M24.8924 22.27H1.99219V23.2728H24.8924V22.27Z" fill="black"></path><path d="M22.7062 11.4545H21.7245C21.7245 6.79889 18.0083 3.00275 13.4507 3.00275C8.89314 3.00275 5.17695 6.79889 5.17695 11.4545H4.19531C4.19531 6.24021 8.34623 2 13.4507 2C18.5553 2 22.7062 6.24021 22.7062 11.4545Z" fill="black"></path></svg>
+								<span class="count_item count_item_pr">@await Component.InvokeAsync("CartCount")</span>
+							</a>
+							<div class="top-cart-content">		
+								<div class="CartHeaderContainer">
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="container">
+		<div class="box-catelory">
+			<div class="row align-items-center">
+				<div class="col-lg-12 header-mid">
+					<div class="navigation-horizontal">
+						<nav class="header-nav">
+							<div class="title_menu">
+	<span class="title_">Danh mục sản phẩm</span>
+</div>
+<ul id="nav" class="nav">@await Component.InvokeAsync("MenuTop")</ul>
+<div class="line_box"></div>
+<div class="box-account li_box_mobile ">
+	<div class="icon_maps">
+		<svg width="24" height="24" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 0C6.50896 0 0 6.50896 0 14.5C0 22.491 6.50896 29 14.5 29C22.491 29 29 22.491 29 14.5C29 6.50896 22.5063 0 14.5 0ZM14.5 1.06955C21.9104 1.06955 27.9305 7.08957 27.9305 14.5C27.9305 17.7392 26.7845 20.7034 24.8746 23.0258C24.3093 21.1006 23.148 19.3588 21.4979 18.0448C20.2908 17.0669 18.8699 16.3641 17.3419 15.9821C19.2366 14.9737 20.52 12.9721 20.52 10.6802C20.52 7.36459 17.8156 4.66017 14.5 4.66017C11.1844 4.66017 8.47998 7.33404 8.47998 10.6649C8.47998 12.9568 9.76344 14.9584 11.6581 15.9668C10.1301 16.3488 8.70917 17.0516 7.50211 18.0295C5.86723 19.3435 4.69073 21.0854 4.12539 23.0105C2.21549 20.6881 1.06955 17.7239 1.06955 14.4847C1.08483 7.08957 7.10485 1.06955 14.5 1.06955ZM14.5 15.6154C11.765 15.6154 9.54952 13.3999 9.54952 10.6649C9.54952 7.92993 11.765 5.71444 14.5 5.71444C17.235 5.71444 19.4505 7.92993 19.4505 10.6649C19.4505 13.3999 17.235 15.6154 14.5 15.6154ZM14.5 27.9152C10.7871 27.9152 7.42571 26.4025 4.99631 23.9578C5.40885 21.9868 6.52423 20.1839 8.17439 18.8546C9.9315 17.4489 12.1776 16.6697 14.5 16.6697C16.8224 16.6697 19.0685 17.4489 20.8256 18.8546C22.4758 20.1839 23.5911 21.9868 24.0037 23.9578C21.5743 26.4025 18.2129 27.9152 14.5 27.9152Z" fill="black"></path></svg>
+	</div>
+	<div class="content_account">
+		@if (Context.Session.GetInt32("CustomerId") != null)
+{
+    <a href="/tai-khoan/don-hang" title="Tài khoản của @Context.Session.GetString("CustomerName")">Tài khoản</a>
+}
+else
+{
+    <a href="/dang-nhap" title="Đăng nhập">Đăng nhập</a>
+}
+	</div>
+</div>
+<div class="box-account li_box_mobile">
+	<div class="icon_maps">
+		<svg width="27" height="24" viewBox="0 0 30 29" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M30 9.70911C30 8.13337 28.1141 2.75357 27.0365 1.24149C26.4818 0.461581 25.5784 0 24.6117 0H5.38827C4.42155 0 3.51823 0.461581 2.96355 1.24149C1.8859 2.75357 0 8.13337 0 9.70911C0 10.8551 0.459588 11.9215 1.26783 12.7173C1.34707 12.7969 1.42631 12.8606 1.50555 12.9402V25.0527C1.50555 27.2173 3.24881 28.9682 5.40412 28.9682L14.9921 28.9841V27.8699H10.8558V20.3732C10.8558 19.4023 11.6482 18.6065 12.6149 18.6065H17.3534C18.3201 18.6065 19.1125 19.4023 19.1125 20.3732V29L24.5642 28.9841C26.7195 28.9841 28.4628 27.2333 28.4628 25.0686V12.9402C28.542 12.8765 28.6212 12.7969 28.7005 12.7173C29.5404 11.9215 30 10.8551 30 9.70911ZM22.7734 1.11416H24.6117C25.2139 1.11416 25.7845 1.40066 26.1331 1.89407C27.1632 3.32656 28.8906 8.4517 28.8906 9.70911C28.8906 10.5527 28.5578 11.3326 27.9556 11.9215C27.3534 12.5104 26.561 12.8128 25.7211 12.781C24.1046 12.7173 22.7734 11.3008 22.7734 9.62953V1.11416ZM21.664 9.70911C21.664 11.3963 20.2853 12.781 18.6054 12.781C16.9255 12.781 15.5468 11.3963 15.5468 9.70911V1.11416H21.664V9.62953C21.664 9.66136 21.664 9.67728 21.664 9.70911ZM8.33597 1.11416H14.4532V9.70911C14.4532 11.3963 13.0745 12.781 11.3946 12.781C9.71474 12.781 8.33597 11.3963 8.33597 9.70911C8.33597 9.67728 8.33597 9.64545 8.33597 9.62953V1.11416ZM1.10935 9.70911C1.10935 8.43579 2.83677 3.32656 3.86688 1.89407C4.21553 1.40066 4.78605 1.11416 5.38827 1.11416H7.22662V9.62953C7.22662 11.3167 5.91125 12.7333 4.27892 12.781C3.43899 12.8128 2.64659 12.5104 2.04437 11.9215C1.44216 11.3326 1.10935 10.5527 1.10935 9.70911ZM27.3693 25.0527C27.3693 26.5966 26.1173 27.854 24.58 27.854L20.2377 27.8699V20.3573C20.2377 18.7656 18.954 17.4764 17.3693 17.4764H12.6307C11.046 17.4764 9.76228 18.7656 9.76228 20.3573V27.854H5.41997C3.88273 27.854 2.63074 26.5966 2.63074 25.0527V13.5928C3.15372 13.7997 3.72425 13.9111 4.32647 13.8793C5.78447 13.8315 7.06815 12.972 7.76545 11.7464C8.47861 13.0198 9.84152 13.8793 11.3946 13.8793C12.9319 13.8793 14.2789 13.0357 15.0079 11.7783C15.7211 13.0357 17.084 13.8793 18.6212 13.8793C20.1743 13.8793 21.5372 13.0198 22.2504 11.7464C22.9477 12.972 24.2314 13.8156 25.6894 13.8793C25.7369 13.8793 25.7845 13.8793 25.8479 13.8793C26.3867 13.8793 26.8938 13.7838 27.3851 13.5928V25.0527H27.3693Z" fill="black"></path></svg>
+	</div>
+	<div class="content_account">
+		<a href="/lien-he" title="Hệ thống cửa hàng">Hệ thống cửa hàng</a>
+	</div>
+</div>
+<div class="box-account li_box_mobile">
+	<div class="icon_maps">
+		<svg width="27" height="24" viewBox="0 0 36 29" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M35.2505 0.744259C34.2522 -0.24711 32.6305 -0.24711 31.6322 0.744259L27.6293 4.71961C26.6012 3.80729 25.2614 3.29349 23.8751 3.29349H5.64127C2.53045 3.29349 0 5.8065 0 8.89588V19.0269C0 22.0966 2.5006 24.5964 5.58489 24.626V27.3202C5.58489 27.9789 5.95633 28.5619 6.55661 28.8385C6.78876 28.9472 7.03418 28.9999 7.27628 28.9999C7.66098 28.9999 8.03906 28.8682 8.35081 28.608L13.1762 24.626H23.8751C26.9859 24.626 29.5163 22.113 29.5163 19.0269V10.0289L33.3236 6.24784C33.3303 6.24454 33.3336 6.24125 33.3402 6.23795C33.3468 6.23466 33.3468 6.22807 33.3502 6.22149L35.2472 4.33756C36.2487 3.34619 36.2487 1.73233 35.2505 0.744259ZM20.3232 17.7622C19.8953 18.1871 19.3979 18.5263 18.844 18.77L15.7166 20.1402L17.0963 17.0376C17.3417 16.4876 17.6833 15.9935 18.1111 15.5687L30.0735 3.68872L32.2856 5.88554L20.3232 17.7622ZM28.5214 19.0269C28.5214 21.5696 26.4354 23.638 23.8751 23.638H12.8181L7.71405 27.8472C7.5018 28.0217 7.22653 28.0579 6.9778 27.9427C6.72906 27.8274 6.57982 27.5935 6.57982 27.3169V23.638H5.64127C3.08098 23.638 0.994933 21.5696 0.994933 19.0269V8.89588C0.994933 6.34994 3.08098 4.28157 5.64127 4.28157H23.8751C24.996 4.28157 26.0838 4.68997 26.9262 5.41785L17.408 14.8704C16.894 15.3809 16.4827 15.9771 16.1876 16.6391L14.6454 20.1006C14.5028 20.4201 14.5725 20.7824 14.8212 21.0294C14.9804 21.1875 15.1993 21.2732 15.4181 21.2732C15.5342 21.2732 15.647 21.2501 15.7564 21.204L19.242 19.6758C19.9086 19.3826 20.5089 18.9742 21.0229 18.4637L28.5214 11.0169V19.0269ZM34.5474 3.63602L32.9887 5.18401L30.7766 2.99048L32.3353 1.4425C32.6404 1.13949 33.0417 0.987984 33.443 0.987984C33.8443 0.987984 34.2423 1.13949 34.5474 1.4425C35.1576 2.04852 35.1576 3.0333 34.5474 3.63602Z" fill="black"></path><path d="M20.2274 8.30981H4.0166V9.29789H20.2274V8.30981Z" fill="black"></path><path d="M15.3588 13.1282H4.0166V14.1162H15.3588V13.1282Z" fill="black"></path><path d="M11.8965 17.9436H4.0166V18.9317H11.8965V17.9436Z" fill="black"></path></svg>
+	</div>
+	<div class="content_account">
+		<a href="/tin-tuc" title="Tin tức">Tin tức</a>
+	</div>
+</div>
+<div class="box-account li_box_mobile">
+	<div class="icon_maps">
+		<svg width="29" height="24" viewBox="0 0 29 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+			<path d="M25.2908 18.1931C24.971 18.1931 24.6513 18.0652 24.3955 17.8094L22.605 16.0509H14.2919C12.7252 16.0509 11.4463 14.772 11.4463 13.2053V6.33098C11.4463 4.76429 12.7252 3.48535 14.2919 3.48535H26.154C27.7207 3.48535 28.9997 4.76429 28.9997 6.33098V13.1733C28.9997 14.5801 27.9765 15.7631 26.6017 15.9869V16.8822C26.6017 17.4257 26.2819 17.8734 25.8023 18.0652C25.6425 18.1611 25.4826 18.1931 25.2908 18.1931ZM14.2599 4.41258C13.2048 4.41258 12.3415 5.27586 12.3415 6.33098V13.1733C12.3415 14.2284 13.2048 15.0917 14.2599 15.0917H22.9567L25.035 17.138C25.1948 17.2979 25.3867 17.2339 25.4506 17.2019C25.5146 17.17 25.6744 17.074 25.6744 16.8502V15.0597H26.1221C27.1772 15.0597 28.0405 14.1964 28.0405 13.1413V6.33098C28.0405 5.27586 27.1772 4.41258 26.1221 4.41258H14.2599Z" fill="black"></path><path d="M8.21618 7.41801C8.21618 6.61868 8.63184 6.26697 9.01552 5.97921C9.36722 5.72343 9.65498 5.49961 9.65498 4.98804C9.65498 4.44449 9.23933 4.09278 8.72776 4.09278C8.21618 4.09278 7.76855 4.41252 7.73658 4.95606H6.90527C6.93725 3.837 7.80053 3.26147 8.72776 3.26147C9.68696 3.26147 10.5502 3.90094 10.5502 4.98804C10.5502 5.78737 10.1346 6.13908 9.7509 6.42684C9.43117 6.68263 9.11144 6.93841 9.11144 7.41801V7.57788H8.21618V7.41801ZM8.18421 8.18538H9.17538V9.20852H8.18421V8.18538Z" fill="black"></path><path d="M18.3209 10.4552C18.6917 10.4552 18.9923 10.1546 18.9923 9.78375C18.9923 9.41292 18.6917 9.1123 18.3209 9.1123C17.95 9.1123 17.6494 9.41292 17.6494 9.78375C17.6494 10.1546 17.95 10.4552 18.3209 10.4552Z" fill="black"></path><path d="M20.2076 10.4554C20.5784 10.4554 20.879 10.1548 20.879 9.78399C20.879 9.41316 20.5784 9.11255 20.2076 9.11255C19.8367 9.11255 19.5361 9.41316 19.5361 9.78399C19.5361 10.1548 19.8367 10.4554 20.2076 10.4554Z" fill="black"></path>
+			<path d="M22.0933 10.4554C22.4641 10.4554 22.7648 10.1548 22.7648 9.78399C22.7648 9.41316 22.4641 9.11255 22.0933 9.11255C21.7225 9.11255 21.4219 9.41316 21.4219 9.78399C21.4219 10.1548 21.7225 10.4554 22.0933 10.4554Z" fill="black"></path>
+			<path d="M3.70891 14.7078C3.54905 14.7078 3.3572 14.6758 3.19734 14.6118C2.71774 14.42 2.398 13.9404 2.398 13.4288V12.5336C1.05512 12.3098 0 11.1267 0 9.71991V2.84563C0 1.27894 1.27894 0 2.84563 0H14.7078C16.2745 0 17.5534 1.27894 17.5534 2.84563V3.93273H16.6262V2.84563C16.6262 1.79051 15.7629 0.927229 14.7078 0.927229H2.8776C1.82248 0.927229 0.959201 1.79051 0.959201 2.84563V9.68793C0.959201 10.7431 1.82248 11.6063 2.8776 11.6063H3.32523V13.3968C3.32523 13.6207 3.4851 13.7166 3.54905 13.7486C3.61299 13.7805 3.80483 13.8445 3.9647 13.6846L6.04297 11.6383H11.8941V12.5655H6.42665L4.60417 14.356C4.34838 14.5799 4.02865 14.7078 3.70891 14.7078Z" fill="black"></path>
+		</svg>
+	</div>
+	<div class="content_account">
+		<a href="/lien-he" title="Trung tâm hỗ trợ">
+			Trung tâm hỗ trợ
+		</a>	
+	</div>
+</div>
+<div class="box-account li_box_mobile">
+	<div class="icon_maps">
+		<svg width="29" height="24" viewBox="0 0 29 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+			<path d="M29 8.4062C29 3.78434 25.4769 0 21.1094 0C18.8966 0 16.8876 0.961594 15.4608 2.54357C15.0532 2.35746 14.5873 2.2644 14.1506 2.2644H3.40663C1.51406 2.2644 0 3.90842 0 5.89365V17.4018C0 19.387 1.51406 21 3.37751 21H14.1797C16.0432 21 17.5572 19.387 17.5572 17.4018V15.9129C18.6345 16.5022 19.8283 16.8124 21.1094 16.8124C22.4197 16.8124 23.6717 16.4712 24.749 15.8508L27.4859 20.7518L28.243 20.2866L25.506 15.3855C27.6315 13.8656 29 11.322 29 8.4062ZM10.8022 3.19498V9.52289C10.8022 9.89513 10.511 10.2053 10.1616 10.2053H7.39558C7.04619 10.2053 6.75502 9.89513 6.75502 9.52289V3.19498H10.8022ZM16.7129 17.4018C16.7129 18.8907 15.5773 20.0694 14.2088 20.0694H3.37751C1.97992 20.0694 0.873494 18.8597 0.873494 17.4018V5.89365C0.873494 4.40473 2.00904 3.226 3.37751 3.226H5.88153V9.55392C5.88153 10.4535 6.5512 11.1669 7.39558 11.1669H10.1616C11.006 11.1669 11.6757 10.4535 11.6757 9.55392V3.226H14.1797C14.4127 3.226 14.6456 3.25702 14.8785 3.35008C13.8594 4.77696 13.248 6.54505 13.248 8.43722C13.248 11.322 14.6165 13.8656 16.7129 15.3855V17.4018ZM14.1215 8.4062C14.1215 4.28065 17.2661 0.930576 21.1386 0.930576C25.011 0.930576 28.1556 4.28065 28.1556 8.4062C28.1556 12.5318 25.011 15.8818 21.1386 15.8818C17.2661 15.8818 14.1215 12.5318 14.1215 8.4062Z" fill="black"></path><path d="M24.6034 5.95569H17.6446V6.88626H24.6034V5.95569Z" fill="black"></path><path d="M24.6034 9.92615H17.6446V10.8567H24.6034V9.92615Z" fill="black"></path>
+		</svg>
+	</div>
+	<div class="content_account">
+		<a href="/tra-cuu-don" title="Tra cứu đơn hàng">Tra cứu đơn hàng</a>
+	</div>
+</div>
+<div class="box-account li_box_mobile">
+	<div class="icon_maps">
+		<svg width="24" height="24" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M26.0214 0C11.6603 0 0 11.6603 0 26.0214C0 40.3825 11.6603 52.0429 26.0214 52.0429C40.3825 52.0429 52.0429 40.3825 52.0429 26.0214C52.0429 11.6603 40.3397 0 26.0214 0ZM10.3743 27.8219H15.0899C15.4757 27.8219 15.8186 28.122 15.8186 28.5507V28.8508C15.8186 29.2366 15.5186 29.5796 15.0899 29.5796H10.3743C9.98846 29.5796 9.64551 29.2795 9.64551 28.8508V28.5507C9.64551 28.122 9.98846 27.8219 10.3743 27.8219ZM14.1896 26.7502H11.2317V25.4213H14.1896V26.7502ZM14.7469 24.3495H10.6744C10.0313 23.7494 9.64551 22.9349 9.64551 22.0775C9.64551 20.4056 11.0173 18.9909 12.7321 18.9909C14.4468 18.9909 15.8186 20.3627 15.8186 22.0775C15.7758 22.9349 15.4328 23.7494 14.7469 24.3495ZM11.2317 30.6084H14.1896V47.756C13.1608 47.1987 12.1748 46.5557 11.2317 45.8697V30.6084ZM15.2613 48.2704V30.5655C15.8186 30.5227 16.2902 30.1797 16.5903 29.7082C17.7906 30.8228 20.6628 32.7519 25.9786 32.7519C31.2943 32.7519 34.1665 30.8228 35.3669 29.7082C35.6669 30.1797 36.1385 30.4798 36.6958 30.5655V48.2704C33.4378 49.8566 29.7939 50.7139 25.9786 50.7139C22.1632 50.7139 18.5194 49.8566 15.2613 48.2704ZM36.953 27.8219H41.6686C42.0544 27.8219 42.3974 28.122 42.3974 28.5507V28.8508C42.3974 29.2366 42.0973 29.5796 41.6686 29.5796H36.953C36.5672 29.5796 36.2242 29.2795 36.2242 28.8508V28.5507C36.2242 28.122 36.5243 27.8219 36.953 27.8219ZM40.7683 26.7502H37.8104V25.4213H40.7683V26.7502ZM41.3256 24.3495H37.2531C36.6101 23.7494 36.2242 22.9349 36.2242 22.0775C36.2242 20.4056 37.596 18.9909 39.3108 18.9909C41.0256 18.9909 42.3974 20.3627 42.3974 22.0775C42.3545 22.9349 41.9687 23.7494 41.3256 24.3495ZM37.8104 30.6084H40.7683V45.8269C39.8252 46.5128 38.8392 47.1558 37.8104 47.7131V30.6084ZM41.8401 44.9695V30.5655C42.7403 30.4798 43.4262 29.7082 43.4262 28.8079V28.5078C43.4262 27.6076 42.7403 26.8359 41.8401 26.7502V25.2927C42.8261 24.521 43.4262 23.3207 43.4262 22.0346C43.4262 19.7626 41.5829 17.8763 39.2679 17.8763C36.953 17.8763 35.1525 19.7626 35.1525 22.0346C35.1525 23.3207 35.7527 24.521 36.7387 25.2927V26.7502C35.8813 26.8359 35.1954 27.5647 35.1525 28.465C34.6381 29.0651 32.0231 31.6801 26.0214 31.6801C20.0198 31.6801 17.3619 29.0651 16.8904 28.465C16.8475 27.5647 16.1616 26.8359 15.3042 26.7502V25.2927C16.2902 24.521 16.8904 23.3207 16.8904 22.0346C16.8904 19.7626 15.047 17.8763 12.7321 17.8763C10.4171 17.8763 8.57378 19.7626 8.57378 22.0346C8.57378 23.3207 9.17395 24.521 10.1599 25.2927V26.7502C9.25969 26.8359 8.57378 27.6076 8.57378 28.5078V28.8079C8.57378 29.7082 9.25969 30.4798 10.1599 30.5655V44.9695C4.75845 40.4254 1.28607 33.6092 1.28607 26.0214C1.28607 12.3891 12.3891 1.28607 26.0214 1.28607C39.6538 1.28607 50.7568 12.3891 50.7568 26.0214C50.7139 33.6092 47.2844 40.4254 41.8401 44.9695Z" fill="black"></path></svg>
+	</div>
+	<div class="content_account">
+		<a href="/tin-tuc" title="Sự kiện tại store">Sự kiện tại store</a>
+	</div>
+</div>
+						</nav>
+						<div class="control-menu">
+							<a href="#" id="prev"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="#fff" d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 278.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></a>
+							<a href="#" id="next"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="#fff" d="M342.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L274.7 256 105.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div> 
+</header>
+<script src="/assets/js/layout-topbar.js" asp-append-version="true"></script>
+		<div class="bodywrap">
+			<h1 class="d-none">HAKUDA - Hobby Store - Hakuda Hobby Store là điểm đến dành cho những người yêu thích mô hình, figure và các sản phẩm sưu tầm chính hãng. Chúng tôi mang đến đa dạng các dòng sản phẩm từ Gundam, Pokémon, Dragon Ball đến nhiều thương hiệu mô hình và phụ kiện nổi tiếng, đáp ứng nhu cầu của cả người mới bắt đầu lẫn các nhà sưu tầm lâu năm.</h1>
+@RenderBody()
+<div id="js-global-alert" class="alert alert-success" role="alert">
+				<button type="button" class="close"><span aria-hidden="true"><span aria-hidden="true">&times;</span></span></button>
+				<h5 class="alert-heading"></h5>
+				<p class="alert-content"></p>
+			</div>
+			
+
+<footer class="footer">
+	<div class="mid-footer">
+		<div class="container">
+			<div class="row">
+				<div class="col-xs-12 col-md-6 col-lg-3 col-xl-3">
+					<div class="footer_logo">
+						<a href="/" class="logo-wrapper" title="HAKUDA - Hobby Store">
+							<img class="lazyload" width="200" height="75" 
+								 src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsQAAA7EAZUrDhsAAAANSURBVBhXYzh8+PB/AAffA0nNPuCLAAAAAElFTkSuQmCC" data-src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/logo.png" alt="HAKUDA - Hobby Store"/>
+						</a>
+					</div>
+					<div class="des_foo">
+						Chúng tôi hiểu rằng đằng sau mỗi mô hình là một niềm vui, một sở thích và một câu chuyện riêng của người chơi. Vì vậy, chúng tôi luôn muốn mang đến không chỉ những sản phẩm chính hãng, mà còn là sự tư vấn chân thành, sự tận tâm và một nơi mà những người yêu mô hình có thể tìm thấy sự đồng cảm với đam mê của mình. 
+					</div>
+					<div class="footer_social">
+	
+	<a href="https://www.facebook.com/hakudahobby"  target="_blank" title='Facebook'>
+		<img src='/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/facebook2.png' class='img-responsive' alt='Facebook'>
+	</a>
+	
+
+	
+	<a href="https://vt.tiktok.com/ZS9rMKsRCeSse-ofZZZ/"  target="_blank" title='Tik Tok'>
+		<img src='/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/tiktok2.png' class='img-responsive' alt='Tik Tok'>
+	</a>
+	
+
+	
+	<a href="https://shopee.vn/hakuda_store"  target="_blank" title='Shopee'>
+		<img src='/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/shopee2.png' class='img-responsive' alt='Shopee'>
+	</a>
+	
+</div>
+				</div>
+				<div class="col-xs-12 col-md-6 col-lg-3 col-xl-4">
+					<h4 class="title-menu">HAKUDA Hobby Store</h4>
+					<div class="list-menu toggle-mn list-info">
+						<div class="content-contact clearfix">
+							<span class="list_footer">
+								<b>MST: </b>
+								001098002172
+							
+							</span>
+						</div>
+						<div class="content-contact clearfix">
+							<span class="list_footer">
+								<b>Địa chỉ: </b>
+								138, đường xuân liễu, Vinh Hưng, TP Vinh
+							</span>
+						</div>
+						<div class="content-contact clearfix">
+							<span class="list_footer">
+								<b>Điện thoại: </b><a title="0366188548" href="tel:0366188548">
+								0366188548
+								</a>
+							</span>
+						</div>
+						<div class="content-contact clearfix">
+							<span class="list_footer">
+								<b>Email: </b><a title="hakudastore@@gmail.com" href="mailto:hakudastore@@gmail.com">
+								hakudastore@@gmail.com
+								</a>
+							</span>
+						</div>
+					</div>
+				</div>
+				<div class="col-xs-12 col-md-6 col-lg-3 col-xl-3 footer-click">
+					<h4 class="title-menu clicked">
+						Chính sách 
+					</h4>
+					<ul class="list-menu toggle-mn hidden-mob" >
+						<li class="li_menu">
+							<a href="/chinh-sach-bao-mat" title="Chính sách bảo mật">Chính sách bảo mật</a>
+						</li>
+						<li class="li_menu">
+							<a href="/chinh-sach-doi-tra" title="Chính sách đổi trả">Chính sách đổi trả</a>
+						</li>
+						<li class="li_menu">
+							<a href="/chinh-sach-van-chuyen" title="Chính sách vận chuyển">Chính sách vận chuyển</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-xs-12 col-md-6 col-lg-2 col-xl-2 footer-click">
+					<h4 class="title-menu clicked">
+						Hỗ trợ 
+					</h4>
+					<ul class="list-menu toggle-mn hidden-mob" >
+						<li class="li_menu">
+							<a href="/tim-kiem" title="Tìm kiếm">Tìm kiếm</a>
+						</li>
+						<li class="li_menu">
+							<a href="/dang-nhap" title="Đăng nhập">Đăng nhập</a>
+						</li>
+						<li class="li_menu">
+							<a href="/dang-ky" title="Đăng ký">Đăng ký</a>
+						</li>
+						<li class="li_menu">
+							<a href="/gio-hang" title="Giỏ hàng">Giỏ hàng</a>
+						</li>
+						<li class="li_menu">
+							<a href="/tra-cuu-don" title="Tra cứu đơn hàng">Tra cứu đơn hàng</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="bg-footer-bottom copyright clearfix">
+		<div class="container">
+			<div class="tablet">
+				<div class="row ">
+					<div id="copyright" class="col-lg-7 col-md-7 col-xs-12 col-12 fot_copyright">
+						<span class="wsp">
+							<span class="mobile">© Bản quyền thuộc về <b>HAKUDA - Hobby Store</b>
+								<span class="dash">|</span>
+							</span > 
+							<span class="opacity1">Cung cấp bởi</span>
+							<a href="https://www.sapo.vn/?utm_campaign=cpn:kho_theme-plm:footer&utm_source=Tu_nhien&utm_medium=referral&utm_content=fm:text_link-km:-sz:&utm_term=&campaign=kho_theme-sapo" rel="nofollow" title="Sapo" target="_blank">Sapo</a>
+						</span>
+					</div>
+					<div class="col-lg-5 col-md-5 col-xs-12  col-12">
+						<div class="payment">
+							<div class="pay_img">
+								<img class="lazyload" width="362" height="26" 
+									 src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsQAAA7EAZUrDhsAAAANSURBVBhXYzh8+PB/AAffA0nNPuCLAAAAAElFTkSuQmCC" data-src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/paymentfoo.jpg" alt="Payment"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<a href="#"  class="backtop"  title="Lên đầu trang"><i class="icon-up"></i></a>
+		</div>
+	</div>
+</footer>
+		</div>
+		<div class="backdrop__body-backdrop___1rvky"></div>
+		
+		<link rel="preload" as="style" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/ajaxcart.scss.css"  type="text/css">
+<link href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/ajaxcart.scss.css" rel="stylesheet" type="text/css" media="all" />
+<script type="text/javascript" src="/assets/js/inline-2.js"></script>
+<script id="SideCartTemplate" type="text/template">
+ 
+<form method="post" novalidate class="cart ajaxcart" action="#">
+	<div class="ajaxcart__inner ajaxcart__inner--has-fixed-footer cart_body items">
+		{{#items}}
+		<div class="ajaxcart__row">
+			<div class="ajaxcart__product cart_product" data-line="{{line}}">
+				<a href="{{url}}" class="ajaxcart__product-image cart_image" title="{{name}}"><img width="80" height="80" src="{{img}}" alt="{{name}}"></a>
+				<div class="grid__item cart_info">
+					<div class="ajaxcart__product-name-wrapper cart_name">
+						<a href="{{url}}" class="ajaxcart__product-name h4" title="{{name}}">{{name}}</a>
+						{{#if variation}}
+						<span class="ajaxcart__product-meta variant-title">{{variation}}</span>
+						{{/if}}
+	</div>
+					<div class="grid">
+						<div class="grid__item one-half cart_select cart_item_name">
+						<label class="cart_quantity">Số lượng</label>
+							<div class="ajaxcart__qty input-group-btn">
+								<button type="button" class="ajaxcart__qty-adjust ajaxcart__qty--minus items-count" data-id="{{key}}" data-qty="{{itemMinus}}" data-line="{{line}}" aria-label="-">
+								-
+	</button>
+								<input type="text" name="updates[]" class="ajaxcart__qty-num number-sidebar" maxlength="3" value="{{itemQty}}" min="0" data-id="{{key}}" data-line="{{line}}" aria-label="quantity" pattern="[0-9]*">
+								<button type="button" class="ajaxcart__qty-adjust ajaxcart__qty--plus items-count" data-id="{{key}}" data-line="{{line}}" data-qty="{{itemAdd}}" aria-label="+">
+								+							
+	</button>
+	</div>
+	</div>
+						<div class="grid__item one-half text-right cart_prices">
+							<span class="cart-price">{{price}}</span>
+							<a title="Xóa" class="cart__btn-remove remove-item-cart ajaxifyCart--remove" href="javascript:;" data-line="{{line}}">Xóa</a>
+	</div>
+	</div>
+					{{#if discountsApplied}}
+					<div class="grid grid--table">
+						<div class="grid__item text-right">
+							<ul class="order-discount order-discount--list order-discount--title order-discount--cart order-discount--cart-title" aria-label="Giảm giá">
+								{{#each discounts}}
+								<li class="order-discount__item">
+									<span class="icon icon-saletag" aria-hidden="true"></span>{{ this.discount_application.title }} (-{{{ this.formattedAmount }}})
+	</li>
+								{{/each}}
+	</ul>
+	</div>
+	</div>
+					{{/if}}
+	</div>
+	</div>
+	</div>
+		{{/items}}
+
+		
+	</div>
+	<div class="ajaxcart__footer ajaxcart__footer--fixed cart-footer">
+		<div class="ajaxcart__subtotal">
+			{{#if cartDiscountsApplied}}
+			<div class="grid grid--table ajaxcart__discounts">
+				{{#each cartDiscounts}}
+				<div class="grid__item two-thirds">
+					<span class="order-discount order-discount--title order-discount--cart-title">
+						<span class="icon icon-saletag" aria-hidden="true"></span><span class="visually-hidden">%:</span>{{ this.title }}
+	</span>
+	</div>
+				<div class="grid__item one-third text-right">
+					<span class="order-discount">-{{{ this.formattedAmount }}}</span>
+	</div>
+				{{/each}}
+	</div>
+			{{/if}}
+			<div class="cart__subtotal">
+				<div class="cart__col-6">Tổng tiền:</div>
+				<div class="text-right cart__totle"><span class="total-price">{{{totalPrice}}}</span></div>
+	</div>
+	</div>
+		<div class="cart__btn-proceed-checkout-dt">
+			<button onclick="location.href='/checkout'" type="button" class="button btn btn-default cart__btn-proceed-checkout" id="btn-proceed-checkout" title="Thanh toán">Thanh toán</button>
+	</div>
+	</div>
+	</form>
+
+
+</script>
+
+<script id="CartTemplate" type="text/template">
+ 
+<form method="post" novalidate class="cart ajaxcart cartpage" action="#">
+	<div class="cart-header-info">
+		<div>Thông tin sản phẩm</div><div>Đơn giá</div><div>Số lượng</div><div>Thành tiền</div>
+	</div>
+	<div class="ajaxcart__inner ajaxcart__inner--has-fixed-footer cart_body items">
+		{{#items}}
+		<div class="ajaxcart__row">
+			<div class="ajaxcart__product cart_product" data-line="{{line}}">
+				<a href="{{url}}" class="ajaxcart__product-image cart_image" title="{{name}}"><img src="{{img}}" alt="{{name}}"></a>
+				<div class="grid__item cart_info">
+					<div class="ajaxcart__product-name-wrapper cart_name">
+						<a href="{{url}}" class="ajaxcart__product-name h4" title="{{name}}">{{name}}</a>
+						{{#if variation}}
+						<span class="ajaxcart__product-meta variant-title">{{variation}}</span>
+						{{/if}}
+						{{#if quatang}}
+						<span class="ajaxcart__product-properties">Quà tặng: {{quatang}}</span>
+						{{/if}}
+						<a title="Xóa" class="cart__btn-remove remove-item-cart ajaxifyCart--remove" href="javascript:;" data-line="{{line}}">Xóa</a>
+
+	</div>
+					<div class="grid">
+						<div class="grid__item one-half text-right cart_prices">
+							<span class="cart-price">{{price}}</span>
+	</div>
+	</div>
+					<div class="grid">
+						<div class="grid__item one-half cart_select">
+							<div class="ajaxcart__qty input-group-btn">
+								<button type="button" class="ajaxcart__qty-adjust ajaxcart__qty--minus items-count" data-id="{{key}}" data-qty="{{itemMinus}}" data-line="{{line}}" aria-label="-">
+									-
+	</button>
+								<input type="text" name="updates[]" class="ajaxcart__qty-num number-sidebar" maxlength="3" value="{{itemQty}}" min="0" data-id="{{key}}" data-line="{{line}}" aria-label="quantity" pattern="[0-9]*">
+								<button type="button" class="ajaxcart__qty-adjust ajaxcart__qty--plus items-count" data-id="{{key}}" data-line="{{line}}" data-qty="{{itemAdd}}" aria-label="+">
+									+							
+	</button>
+	</div>
+	</div>
+	</div>
+					<div class="grid">
+						<div class="grid__item one-half text-right cart_prices">
+							<span class="cart-price">{{linePrice}}</span>
+
+	</div>
+	</div>
+	</div>
+	</div>
+	</div>
+		{{/items}}
+
+		
+	</div>
+	<div class="ajaxcart__footer ajaxcart__footer--fixed cart-footer">
+		<div class="row">
+		<div class="col-lg-8 col-12">
+		<a class="btn-proceed-checkout btn-checkouts" title="Tiếp tục mua hàng" href="/collection/all">Tiếp tục mua hàng</a>
+	</div>
+			<div class="col-lg-4 col-12">
+				<div class="ajaxcart__subtotal">
+					{{#if cartDiscountsApplied}}
+					<div class="grid grid--table ajaxcart__discounts">
+						{{#each cartDiscounts}}
+						<div class="grid__item two-thirds">
+							<span class="order-discount order-discount--title order-discount--cart-title">
+								<span class="icon icon-saletag" aria-hidden="true"></span><span class="visually-hidden">%:</span>{{ this.title }}
+	</span>
+	</div>
+						<div class="grid__item one-third text-right">
+							<span class="order-discount">-{{{ this.formattedAmount }}}</span>
+	</div>
+						{{/each}}
+	</div>
+					{{/if}}
+					<div class="cart__subtotal">
+						<div class="cart__col-6">Tổng tiền:</div>
+						<div class="text-right cart__totle"><span class="total-price">{{{totalPrice}}}</span></div>
+	</div>
+	</div>
+				<div class="cart__btn-proceed-checkout-dt">
+					<button onclick='goToCheckout(event)' type="button" class="button btn btn-default cart__btn-proceed-checkout" id="btn-proceed-checkout" title="Thanh toán">Thanh toán</button>
+	</div>
+	</div>
+	</div>
+	</div>
+	</form>
+
+</script>
+<script id="CartHeaderTemplate" type="text/template">
+ 
+<form method="post" novalidate class="cart ajaxcart cartheader" action="#">
+	<div class="ajaxcart__inner ajaxcart__inner--has-fixed-footer cart_body items">
+		{{#items}}
+		<div class="ajaxcart__row">
+			<div class="ajaxcart__product cart_product" data-line="{{line}}">
+				<a href="{{url}}" class="ajaxcart__product-image cart_image" title="{{name}}"><img width="80" height="80" src="{{img}}" alt="{{name}}"></a>
+				<div class="grid__item cart_info">
+					<div class="ajaxcart__product-name-wrapper cart_name">
+						<a href="{{url}}" class="ajaxcart__product-name h4" title="{{name}}">{{name}}</a>
+						{{#if variation}}
+						<span class="ajaxcart__product-meta variant-title">{{variation}}</span>
+						{{/if}}
+						
+													<a title="Xóa" class="cart__btn-remove remove-item-cart ajaxifyCart--remove" href="javascript:;" data-line="{{line}}"></a>
+
+	</div>
+					<div class="grid">
+						<div class="grid__item one-half cart_select cart_item_name">
+							<div class="ajaxcart__qty input-group-btn">
+								<button type="button" class="ajaxcart__qty-adjust ajaxcart__qty--minus items-count" data-id="{{key}}" data-qty="{{itemMinus}}" data-line="{{line}}" aria-label="-">
+								-
+	</button>
+								<input type="text" name="updates[]" class="ajaxcart__qty-num number-sidebar" maxlength="3" value="{{itemQty}}" min="0" data-id="{{key}}" data-line="{{line}}" aria-label="quantity" pattern="[0-9]*">
+								<button type="button" class="ajaxcart__qty-adjust ajaxcart__qty--plus items-count" data-id="{{key}}" data-line="{{line}}" data-qty="{{itemAdd}}" aria-label="+">
+								+							
+	</button>
+	</div>
+	</div>
+						<div class="grid__item one-half text-right cart_prices">
+							<span class="cart-price">{{price}}</span>
+	</div>
+	</div>
+	</div>
+	</div>
+	</div>
+		{{/items}}
+	</div>
+	<div class="ajaxcart__footer ajaxcart__footer--fixed cart-footer">
+		<div class="ajaxcart__subtotal">
+			<div class="cart__subtotal">
+				<div class="cart__col-6">Tổng tiền:</div>
+				<div class="text-right cart__totle"><span class="total-price">{{{totalPrice}}}</span></div>
+	</div>
+	</div>
+		<div class="cart__btn-proceed-checkout-dt ">
+			<button onclick="location.href='/checkout'" type="button" class="button btn btn-default cart__btn-proceed-checkout" id="btn-proceed-checkout" title="Thanh toán">Thanh toán</button>
+	</div>
+	</div>
+	</form>
+
+
+</script>
+
+<script id="CartPopupTemplate" type="text/template">
+
+<form method="post" novalidate class="cart ajaxcart cartpopup" action="#">
+	<div class="cart-header-info">
+		<div>Thông tin sản phẩm</div><div>Đơn giá</div><div>Số lượng</div><div>Thành tiền</div>
+	</div>
+	<div class="ajaxcart__inner ajaxcart__inner--has-fixed-footer cart_body items">
+		{{#items}}
+		<div class="ajaxcart__row">
+			<div class="ajaxcart__product cart_product" data-line="{{line}}">
+				<a href="{{url}}" class="ajaxcart__product-image cart_image" title="{{name}}"><img width="80" height="80" src="{{img}}" alt="{{name}}"></a>
+				<div class="grid__item cart_info">
+					<div class="ajaxcart__product-name-wrapper cart_name">
+						<a href="{{url}}" class="ajaxcart__product-name h4" title="{{name}}">{{name}}</a>
+						{{#if variation}}
+						<span class="ajaxcart__product-meta variant-title">{{variation}}</span>
+						{{/if}}
+						<a title="Xóa" class="cart__btn-remove remove-item-cart ajaxifyCart--remove" href="javascript:;" data-line="{{line}}">Xóa</a>
+
+	</div>
+					<div class="grid">
+						<div class="grid__item one-half text-right cart_prices">
+							<span class="cart-price">{{price}}</span>
+	</div>
+	</div>
+					<div class="grid">
+						<div class="grid__item one-half cart_select">
+							<div class="ajaxcart__qty input-group-btn">
+								<button type="button" class="ajaxcart__qty-adjust ajaxcart__qty--minus items-count" data-id="{{key}}" data-qty="{{itemMinus}}" data-line="{{line}}" aria-label="-">
+									-
+	</button>
+								<input type="text" name="updates[]" class="ajaxcart__qty-num number-sidebar" maxlength="3" value="{{itemQty}}" min="0" data-id="{{key}}" data-line="{{line}}" aria-label="quantity" pattern="[0-9]*">
+								<button type="button" class="ajaxcart__qty-adjust ajaxcart__qty--plus items-count" data-id="{{key}}" data-line="{{line}}" data-qty="{{itemAdd}}" aria-label="+">
+									+							
+	</button>
+	</div>
+	</div>
+	</div>
+					<div class="grid">
+						<div class="grid__item one-half text-right cart_prices">
+							<span class="cart-price">{{linePrice}}</span>
+
+	</div>
+	</div>
+	</div>
+	</div>
+	</div>
+		{{/items}}
+	</div>
+	<div class="ajaxcart__footer ajaxcart__footer--fixed cart-footer">
+		<div class="row">
+			<div class="col-lg-4 col-12 offset-md-8 offset-lg-8 offset-xl-8">
+				<div class="ajaxcart__subtotal">
+					<div class="cart__subtotal">
+						<div class="cart__col-6">Tổng tiền:</div>
+						<div class="text-right cart__totle"><span class="total-price">{{{totalPrice}}}</span></div>
+	</div>
+	</div>
+				<div class="cart__btn-proceed-checkout-dt">
+					<button onclick="location.href='/checkout'" type="button" class="button btn btn-default cart__btn-proceed-checkout" id="btn-proceed-checkout" title="Thanh toán">Thanh toán</button>
+	</div>
+	</div>
+	</div>
+	</div>
+	</form>
+
+
+</script>
+
+<script id="CartMobileTemplate" type="text/template">
+ 
+<form method="post" novalidate class="cart ajaxcart cart-mobile" action="#">
+	<div class="ajaxcart__inner ajaxcart__inner--has-fixed-footer cart_body">
+		{{#items}}
+		<div class="ajaxcart__row">
+			<div class="ajaxcart__product cart_product" data-line="{{line}}">
+				<a href="{{url}}" class="ajaxcart__product-image cart_image" title="{{name}}"><img width="80" height="80" src="{{img}}" alt="{{name}}"></a>
+				<div class="grid__item cart_info">
+					<div class="ajaxcart__product-name-wrapper cart_name">
+						<a href="{{url}}" class="ajaxcart__product-name h4" title="{{name}}">{{name}}</a>
+						{{#if variation}}
+						<span class="ajaxcart__product-meta variant-title">{{variation}}</span>
+						{{/if}}
+						{{#if quatang}}
+						<span class="ajaxcart__product-properties">Quà tặng: {{quatang}}</span>
+						{{/if}}
+	</div>
+					<div class="grid">
+						<div class="grid__item one-half cart_select cart_item_name">
+							<div class="ajaxcart__qty input-group-btn">
+								<button type="button" class="ajaxcart__qty-adjust ajaxcart__qty--minus items-count" data-id="{{key}}" data-qty="{{itemMinus}}" data-line="{{line}}" aria-label="-">
+								-
+	</button>
+								<input type="text" name="updates[]" class="ajaxcart__qty-num number-sidebar" maxlength="3" value="{{itemQty}}" min="0" data-id="{{key}}" data-line="{{line}}" aria-label="quantity" pattern="[0-9]*">
+								<button type="button" class="ajaxcart__qty-adjust ajaxcart__qty--plus items-count" data-id="{{key}}" data-line="{{line}}" data-qty="{{itemAdd}}" aria-label="+">
+								+							
+	</button>
+	</div>
+	</div>
+						<div class="grid__item one-half text-right cart_prices">
+							<span class="cart-price">{{price}}</span>
+							<a title="Xóa" class="cart__btn-remove remove-item-cart ajaxifyCart--remove" href="javascript:;" data-line="{{line}}">Xóa</a>
+	</div>
+	</div>
+					{{#if discountsApplied}}
+					<div class="grid grid--table">
+						<div class="grid__item text-right">
+							<ul class="order-discount order-discount--list order-discount--title order-discount--cart order-discount--cart-title" aria-label="Giảm giá">
+								{{#each discounts}}
+								<li class="order-discount__item">
+									<span class="icon icon-saletag" aria-hidden="true"></span>{{ this.discount_application.title }} (-{{{ this.formattedAmount }}})
+	</li>
+								{{/each}}
+	</ul>
+	</div>
+	</div>
+					{{/if}}
+	</div>
+	</div>
+	</div>
+		{{/items}}
+
+		
+	</div>
+	<div class="ajaxcart__footer ajaxcart__footer--fixed cart-footer">
+		<div class="ajaxcart__subtotal">
+			{{#if cartDiscountsApplied}}
+			<div class="grid grid--table ajaxcart__discounts">
+				{{#each cartDiscounts}}
+				<div class="grid__item two-thirds">
+					<span class="order-discount order-discount--title order-discount--cart-title">
+						<span class="icon icon-saletag" aria-hidden="true"></span><span class="visually-hidden">%:</span>{{ this.title }}
+	</span>
+	</div>
+				<div class="grid__item one-third text-right">
+					<span class="order-discount">-{{{ this.formattedAmount }}}</span>
+	</div>
+				{{/each}}
+	</div>
+			{{/if}}
+			<div class="cart__subtotal">
+				<div class="cart__col-6">Tổng tiền:</div>
+				<div class="text-right cart__totle"><span class="total-price">{{{totalPrice}}}</span></div>
+	</div>
+	</div>
+	<div class="cart_btn_continue">
+				<a class="btn-proceed-checkout btn-checkouts" title="Tiếp tục mua hàng" href="/collection/all">Tiếp tục mua hàng</a>
+	</div>
+		<div class="cart__btn-proceed-checkout-dt">
+			<button onclick='goToCheckout(event)' type="button" class="button btn btn-default cart__btn-proceed-checkout" id="btn-proceed-checkout" title="Thanh toán">Thanh toán</button>
+	</div>
+	</div>
+	</form>
+
+
+</script>
+
+
+<script id="JsQty" type="text/template">
+
+<div class="js-qty">
+	<button type="button" class="js-qty__adjust js-qty__adjust--minus items-count" data-id="{{key}}" data-qty="{{itemMinus}}" aria-label="-">
+	-
+	</button>
+	<input type="text" class="js-qty__num number-sidebar" maxlength="3" value="{{itemQty}}" min="1" data-id="{{key}}" aria-label="quantity" pattern="[0-9]*" name="{{inputName}}" id="{{inputId}}">
+	<button type="button" class="js-qty__adjust js-qty__adjust--plus items-count" data-id="{{key}}" data-qty="{{itemAdd}}" aria-label="+">
+	+
+	</button>
+	</div>
+
+</script>
+<div id="popup-cart-desktop" class="popup-cart">
+	<div class="header-popcart">
+		<div class="top-cart-header">
+			<span>
+				<svg aria-hidden="true" focusable="false" data-prefix="fal" data-icon="check-circle" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="svg-inline--fa fa-check-circle fa-w-16"><path fill="currentColor" d="M256 8C119.033 8 8 119.033 8 256s111.033 248 248 248 248-111.033 248-248S392.967 8 256 8zm0 464c-118.664 0-216-96.055-216-216 0-118.663 96.055-216 216-216 118.664 0 216 96.055 216 216 0 118.663-96.055 216-216 216zm141.63-274.961L217.15 376.071c-4.705 4.667-12.303 4.637-16.97-.068l-85.878-86.572c-4.667-4.705-4.637-12.303.068-16.97l8.52-8.451c4.705-4.667 12.303-4.637 16.97.068l68.976 69.533 163.441-162.13c4.705-4.667 12.303-4.637 16.97.068l8.451 8.52c4.668 4.705 4.637 12.303-.068 16.97z" class=""></path></svg> 
+				Bạn đã thêm [<a class="cart-popup-name" href="#" ></a>] vào giỏ hàng</span>
+		</div>
+		<a class="noti-cart-count" href="/gio-hang" title="Giỏ hàng">
+			Giỏ hàng của bạn hiện có <span class="count_item_pr"></span> sản phẩm
+		</a>
+		<a title="Đóng" class="cart_btn-close" href="javascript:;">
+			<img width="50" height="50" src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/icon-filter-close-bg.png" alt="Đóng"/>
+		</a>
+	</div>
+	<div class="cartPopupContainer">
+	</div>
+</div>
+<div id="popup-cart-mobile" class="popup-cart-mobile">
+	<div class="header-popcart">
+		<div class="top-cart-header">
+			<span>
+				<svg xmlns="http://www.w3.org/2000/svg" height="682.66669pt" viewBox="-21 -21 682.66669 682.66669" width="682.66669pt"><path d="m322.820312 387.933594 279.949219-307.273438 36.957031 33.671875-314.339843 345.023438-171.363281-162.902344 34.453124-36.238281zm297.492188-178.867188-38.988281 42.929688c5.660156 21.734375 8.675781 44.523437 8.675781 68.003906 0 148.875-121.125 270-270 270s-270-121.125-270-270 121.125-270 270-270c68.96875 0 131.96875 26.007812 179.746094 68.710938l33.707031-37.113282c-58.761719-52.738281-133.886719-81.597656-213.453125-81.597656-85.472656 0-165.835938 33.285156-226.273438 93.726562-60.441406 60.4375-93.726562 140.800782-93.726562 226.273438s33.285156 165.835938 93.726562 226.273438c60.4375 60.441406 140.800782 93.726562 226.273438 93.726562s165.835938-33.285156 226.273438-93.726562c60.441406-60.4375 93.726562-140.800782 93.726562-226.273438 0-38.46875-6.761719-75.890625-19.6875-110.933594zm0 0"/></svg>
+				Mua hàng thành công
+			</span>
+		</div>
+		<div class="media-content bodycart-mobile">
+		</div>
+		<a class="noti-cart-count" href="/gio-hang" title="Giỏ hàng"> Giỏ hàng của bạn hiện có <span class="count_item_pr"></span> sản phẩm </a>
+		<a title="Đóng" class="cart_btn-close iconclose">
+			<img width="50" height="50" src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/icon-filter-close-bg.png" alt="Đóng"/>
+		</a>
+		<div class="bottom-action">
+			<div class="cart_btn-close tocontinued">
+				Tiếp tục mua hàng
+			</div>
+			<a href="/gio-hang" class="checkout" title="Thanh toán ngay">
+				Thanh toán ngay
+			</a>
+		</div>
+	</div>
+</div>
+
+
+
+
+<div id="quick-view-product" class="quickview-product" style="display:none;">
+	<div class="quickview-overlay fancybox-overlay fancybox-overlay-fixed"></div>
+	<div class="quick-view-product"></div>
+	<div id="quickview-modal" style="display:none;">
+		<div class="block-quickview primary_block details-product">
+			<div class="row">
+				<div class="product-left-column product-images col-xs-12 col-sm-4 col-md-4 col-lg-5 col-xl-4">
+					<div class="image-block large-image col_large_default">
+						<span class="view_full_size">
+							<a class="img-product" title="Ảnh sản phẩm" href="javascript:;">
+								<img src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/logo.png" id="product-featured-image-quickview" class="img-responsive product-featured-image-quickview" alt="quickview"  />
+							</a>
+						</span>
+						<div class="loading-imgquickview" style="display:none;"></div>
+					</div>
+					<div class="more-view-wrapper clearfix">
+						<div class="thumbs_quickview owl_nav_custome1 swiper-container" id="thumbs_list_quickview">
+							<ul class="product-photo-thumbs quickview-more-views-owlslider not-thuongdq swiper-wrapper" id="thumblist_quickview"></ul>
+							<div class="swiper-button-prev">
+							</div>
+							<div class="swiper-button-next">
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="product-center-column product-info product-item col-xs-12 col-sm-6 col-md-8 col-lg-7 col-xl-8 details-pro style_product style_border">
+					<div class="head-qv group-status">
+						<h3 class="qwp-name title-product">abc</h3>
+						<div class="vend-qv group-status">
+							<div class="left_vend">
+								<div class="first_status ">Thương hiệu:
+									<span class="vendor_ status_name"></span>
+								</div>		
+								<span class="line_tt">|</span>
+								<div class="top_sku first_status">Mã sản phẩm:
+									<span class="sku_ status_name"></span>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="quickview-info">
+						<span class="prices price-box">
+							<span class="price product-price"></span>
+							<del class="old-price"></del>
+						</span>
+					</div>
+					
+					<div class="product-description product-summary">
+						<div class="rte">
+
+						</div>
+					</div>
+					
+					<form method="post" enctype="multipart/form-data" class="quick_option variants form-ajaxtocart form-product" action="#">
+						<span class="price-product-detail d-none" style="opacity: 0;">
+							<span class=""></span>
+						</span>
+						<select name='variantId' class="d-none" style="display:none"></select>
+						<div class="form_product_content">
+							<div class="count_btn_style quantity_wanted_p">
+								<div class=" soluong1 clearfix">
+									<div class="input_number_product">
+										<a class="btn_num num_1 button button_qty" onClick="var result = document.getElementById('quantity-detail'); var qtyqv = result.value; if( !isNaN( qtyqv ) &amp;&amp; qtyqv &gt; 1 ) result.value--;return false;">-</a>
+										<input type="text" id="quantity-detail" name="quantity" value="1" maxlength="2" class="form-control prd_quantity" onkeypress="if ( isNaN(this.value + String.fromCharCode(event.keyCode) )) return false;" onchange="this.value=Math.max(1, parseInt(this.value)||1);">
+										<a class="btn_num num_2 button button_qty" onClick="var result = document.getElementById('quantity-detail'); var qtyqv = result.value; if( !isNaN( qtyqv )) result.value++;return false;">+</a>
+									</div>
+								</div>
+								<div class="button_actions clearfix">
+									<button type="submit" class="btn_cool btn btn_base fix_add_to_cart ajax_addtocart btn_add_cart btn-cart add_to_cart add_to_cart_detail">
+										<span class="btn-content text_1">Thêm vào giỏ hàng</span>
+									</button>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>      
+		<a title="Close" class="quickview-close close-window" href="javascript:;">
+			<svg aria-hidden="true" focusable="false" data-prefix="far" data-icon="times" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="svg-inline--fa fa-times fa-w-10"><path fill="currentColor" d="M207.6 256l107.72-107.72c6.23-6.23 6.23-16.34 0-22.58l-25.03-25.03c-6.23-6.23-16.34-6.23-22.58 0L160 208.4 52.28 100.68c-6.23-6.23-16.34-6.23-22.58 0L4.68 125.7c-6.23 6.23-6.23 16.34 0 22.58L112.4 256 4.68 363.72c-6.23 6.23-6.23 16.34 0 22.58l25.03 25.03c6.23 6.23 16.34 6.23 22.58 0L160 303.6l107.72 107.72c6.23 6.23 16.34 6.23 22.58 0l25.03-25.03c6.23-6.23 6.23-16.34 0-22.58L207.6 256z" class=""></path></svg>
+		</a>
+	</div>    
+</div>
+<script type="text/javascript" src="/assets/js/inline-3.js"></script> 
+<link rel="preload" as="script" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/quickview.js" />
+<script type="text/javascript" defer src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/quickview.js"></script>
+<link rel="preload" as="script" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/main.js" />
+<script type="text/javascript" defer src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/main.js"></script>
+
+<link rel="preload" as="script" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/index.js" />
+<script type="text/javascript" defer src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/index.js"></script>
+
+
+		<div id="popupCartModal" class="modal fade" role="dialog">
+		</div>
+		
+		<div class="addThis_listSharing" style="display: block;">
+	<div class="listSharing_action">
+		<button type="button" class="addThis_close" data-dismiss="modal">
+			<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <g stroke="none" stroke-width="1" fill-rule="evenodd"> <g transform="translate(-1341.000000, -90.000000)"> <g transform="translate(1341.000000, 90.000000)"> <polygon points="19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12"></polygon> </g> </g> </g> </svg>
+		</button>
+		<ul class="addThis_listing">
+			<li class="addThis_item">
+				<a class="addThis_item--icon" href="tel:0366188548" rel="nofollow" aria-label="phone">
+					<svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<circle cx="22" cy="22" r="22" fill="url(#paint2_linear)"></circle>
+						<path fill-rule="evenodd" clip-rule="evenodd" d="M14.0087 9.35552C14.1581 9.40663 14.3885 9.52591 14.5208 9.61114C15.3315 10.148 17.5888 13.0324 18.3271 14.4726C18.7495 15.2949 18.8903 15.9041 18.758 16.3558C18.6214 16.8415 18.3953 17.0971 17.384 17.9109C16.9786 18.239 16.5988 18.5756 16.5391 18.6651C16.3855 18.8866 16.2617 19.3212 16.2617 19.628C16.266 20.3395 16.7269 21.6305 17.3328 22.6232C17.8021 23.3944 18.6428 24.3828 19.4749 25.1413C20.452 26.0361 21.314 26.6453 22.2869 27.1268C23.5372 27.7488 24.301 27.9064 24.86 27.6466C25.0008 27.5826 25.1501 27.4974 25.1971 27.4591C25.2397 27.4208 25.5683 27.0202 25.9268 26.5772C26.618 25.7079 26.7759 25.5674 27.2496 25.4055C27.8513 25.201 28.4657 25.2563 29.0844 25.5716C29.5538 25.8145 30.5779 26.4493 31.2393 26.9095C32.1098 27.5187 33.9703 29.0355 34.2221 29.3381C34.6658 29.8834 34.7427 30.5821 34.4439 31.3534C34.1281 32.1671 32.8992 33.6925 32.0415 34.3444C31.2649 34.9323 30.7145 35.1581 29.9891 35.1922C29.3917 35.222 29.1442 35.1709 28.3804 34.8556C22.3893 32.3887 17.6059 28.7075 13.8081 23.65C11.8239 21.0084 10.3134 18.2688 9.28067 15.427C8.67905 13.7696 8.64921 13.0495 9.14413 12.2017C9.35753 11.8438 10.2664 10.9575 10.9278 10.4633C12.0288 9.64524 12.5365 9.34273 12.9419 9.25754C13.2193 9.19787 13.7014 9.24473 14.0087 9.35552Z" fill="white"></path>
+						<defs>
+							<linearGradient id="paint2_linear" x1="22" y1="-7.26346e-09" x2="22.1219" y2="40.5458" gradientUnits="userSpaceOnUse">
+								<stop offset="50%" stop-color="#e8434c"></stop>
+								<stop offset="100%" stop-color="#d61114"></stop>
+							</linearGradient>
+						</defs>
+					</svg>
+					<span class="tooltip-text">Gọi ngay cho chúng tôi</span>
+				</a>
+			</li>
+			<li class="addThis_item">
+				<a class="addThis_item--icon" href="https://zalo.me/0366188548" target="_blank" rel="nofollow noreferrer" aria-label="zalo">
+					<svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<circle cx="22" cy="22" r="22" fill="url(#paint4_linear)"></circle>
+						<g clip-path="url(#clip0)">
+							<path fill-rule="evenodd" clip-rule="evenodd" d="M15.274 34.0907C15.7773 34.0856 16.2805 34.0804 16.783 34.0804C16.7806 34.0636 16.7769 34.0479 16.7722 34.0333C16.777 34.0477 16.7808 34.0632 16.7832 34.0798C16.8978 34.0798 17.0124 34.0854 17.127 34.0965H25.4058C26.0934 34.0965 26.7809 34.0977 27.4684 34.0989C28.8434 34.1014 30.2185 34.1039 31.5935 34.0965H31.6222C33.5357 34.0798 35.0712 32.5722 35.0597 30.7209V27.4784C35.0597 27.4582 35.0612 27.4333 35.0628 27.4071C35.0676 27.3257 35.0731 27.2325 35.0368 27.2345C34.9337 27.2401 34.7711 27.2757 34.7138 27.3311C34.2744 27.6145 33.8483 27.924 33.4222 28.2335C32.57 28.8525 31.7179 29.4715 30.7592 29.8817C27.0284 31.0993 23.7287 31.157 20.2265 30.3385C20.0349 30.271 19.9436 30.2786 19.7816 30.292C19.6773 30.3007 19.5436 30.3118 19.3347 30.3068C19.3093 30.3077 19.2829 30.3085 19.2554 30.3093C18.9099 30.3197 18.4083 30.3348 17.8088 30.6877C16.4051 31.1034 14.5013 31.157 13.5175 31.0147C13.522 31.0245 13.5247 31.0329 13.5269 31.0407C13.5236 31.0341 13.5204 31.0275 13.5173 31.0208C13.5036 31.0059 13.4864 30.9927 13.4696 30.98C13.4163 30.9393 13.3684 30.9028 13.46 30.8268C13.4867 30.8102 13.5135 30.7929 13.5402 30.7757C13.5937 30.7412 13.6472 30.7067 13.7006 30.6771C14.4512 30.206 15.1559 29.6905 15.6199 28.9311C16.2508 28.1911 15.9584 27.9025 15.4009 27.3524L15.3799 27.3317C12.6639 24.6504 11.8647 21.8054 12.148 17.9785C12.486 15.8778 13.4829 14.0708 14.921 12.4967C15.7918 11.5433 16.8288 10.7729 17.9632 10.1299C17.9796 10.1198 17.9987 10.1116 18.0182 10.1032C18.0736 10.0793 18.1324 10.0541 18.1408 9.98023C18.1475 9.92191 18.0507 9.90264 18.0163 9.90264C17.3698 9.90264 16.7316 9.89705 16.0964 9.89148C14.8346 9.88043 13.5845 9.86947 12.3041 9.90265C10.465 9.95254 8.78889 11.1779 8.81925 13.3614C8.82689 17.2194 8.82435 21.0749 8.8218 24.9296C8.82053 26.8567 8.81925 28.7835 8.81925 30.7104C8.81925 32.5007 10.2344 34.0028 12.085 34.0749C13.1465 34.1125 14.2107 34.1016 15.274 34.0907ZM13.5888 31.1403C13.5935 31.1467 13.5983 31.153 13.6032 31.1594C13.7036 31.2455 13.8031 31.3325 13.9021 31.4202C13.8063 31.3312 13.7072 31.2423 13.6035 31.1533C13.5982 31.1487 13.5933 31.1444 13.5888 31.1403ZM16.5336 33.8108C16.4979 33.7885 16.4634 33.7649 16.4337 33.7362C16.4311 33.7358 16.4283 33.7352 16.4254 33.7345C16.4281 33.7371 16.4308 33.7397 16.4335 33.7423C16.4632 33.7683 16.4978 33.79 16.5336 33.8108Z" fill="white"></path>
+							<path d="M17.6768 21.6754C18.5419 21.6754 19.3555 21.6698 20.1633 21.6754C20.6159 21.6809 20.8623 21.8638 20.9081 22.213C20.9597 22.6509 20.6961 22.9447 20.2034 22.9502C19.2753 22.9613 18.3528 22.9558 17.4247 22.9558C17.1554 22.9558 16.8919 22.9669 16.6226 22.9502C16.2903 22.9336 15.9637 22.8671 15.8033 22.5345C15.6429 22.2019 15.7575 21.9026 15.9752 21.631C16.8575 20.5447 17.7455 19.4527 18.6336 18.3663C18.6851 18.2998 18.7367 18.2333 18.7883 18.1723C18.731 18.0781 18.6508 18.1224 18.582 18.1169C17.9633 18.1114 17.3388 18.1169 16.72 18.1114C16.5768 18.1114 16.4335 18.0947 16.296 18.067C15.9695 17.995 15.7689 17.679 15.8434 17.3686C15.895 17.158 16.0669 16.9862 16.2846 16.9363C16.4221 16.903 16.5653 16.8864 16.7085 16.8864C17.7284 16.8809 18.7539 16.8809 19.7737 16.8864C19.9571 16.8809 20.1347 16.903 20.3123 16.9474C20.7019 17.0749 20.868 17.4241 20.7133 17.7899C20.5758 18.1058 20.3581 18.3774 20.1404 18.649C19.3899 19.5747 18.6393 20.4948 17.8888 21.4093C17.8258 21.4814 17.7685 21.5534 17.6768 21.6754Z" fill="white"></path>
+							<path d="M24.3229 18.7604C24.4604 18.5886 24.6036 18.4279 24.8385 18.3835C25.2911 18.2948 25.7151 18.5775 25.7208 19.021C25.738 20.1295 25.7323 21.2381 25.7208 22.3467C25.7208 22.6349 25.526 22.8899 25.2453 22.973C24.9588 23.0783 24.6322 22.9952 24.4432 22.7568C24.3458 22.6404 24.3057 22.6183 24.1682 22.7236C23.6468 23.1338 23.0567 23.2058 22.4207 23.0063C21.4009 22.6848 20.9827 21.9143 20.8681 20.9776C20.7478 19.9632 21.0973 19.0986 22.0369 18.5664C22.816 18.1175 23.6067 18.1563 24.3229 18.7604ZM22.2947 20.7836C22.3061 21.0275 22.3863 21.2603 22.5353 21.4543C22.8447 21.8534 23.4348 21.9365 23.8531 21.6372C23.9218 21.5873 23.9848 21.5263 24.0421 21.4543C24.363 21.033 24.363 20.3402 24.0421 19.9189C23.8817 19.7027 23.6296 19.5752 23.3603 19.5697C22.7301 19.5309 22.289 20.002 22.2947 20.7836ZM28.2933 20.8168C28.2474 19.3923 29.2157 18.3281 30.5907 18.2893C32.0517 18.245 33.1174 19.1928 33.1632 20.5785C33.209 21.9808 32.321 22.973 30.9517 23.106C29.4563 23.2502 28.2704 22.2026 28.2933 20.8168ZM29.7313 20.6838C29.7199 20.961 29.8058 21.2326 29.9777 21.4598C30.2928 21.8589 30.8829 21.9365 31.2955 21.6261C31.3585 21.5818 31.41 21.5263 31.4616 21.4709C31.7939 21.0496 31.7939 20.3402 31.4673 19.9189C31.3069 19.7083 31.0548 19.5752 30.7855 19.5697C30.1668 19.5364 29.7313 19.991 29.7313 20.6838ZM27.7891 19.7138C27.7891 20.573 27.7948 21.4321 27.7891 22.2912C27.7948 22.6848 27.474 23.0118 27.0672 23.0229C26.9985 23.0229 26.924 23.0174 26.8552 23.0007C26.5688 22.9287 26.351 22.6349 26.351 22.2857V17.8791C26.351 17.6186 26.3453 17.3636 26.351 17.1031C26.3568 16.6763 26.6375 16.3992 27.0615 16.3992C27.4969 16.3936 27.7891 16.6708 27.7891 17.1142C27.7948 17.9789 27.7891 18.8491 27.7891 19.7138Z" fill="white"></path>
+							<path d="M22.2947 20.7828C22.289 20.0013 22.7302 19.5302 23.3547 19.5634C23.6239 19.5745 23.876 19.702 24.0364 19.9181C24.3573 20.3339 24.3573 21.0322 24.0364 21.4535C23.7271 21.8526 23.1369 21.9357 22.7187 21.6364C22.65 21.5865 22.5869 21.5255 22.5296 21.4535C22.3864 21.2595 22.3062 21.0267 22.2947 20.7828ZM29.7314 20.683C29.7314 19.9957 30.1668 19.5357 30.7856 19.569C31.0549 19.5745 31.307 19.7075 31.4674 19.9181C31.794 20.3394 31.794 21.0544 31.4617 21.4701C31.1408 21.8636 30.545 21.9302 30.1382 21.6198C30.0752 21.5754 30.0236 21.52 29.9778 21.459C29.8059 21.2318 29.7257 20.9602 29.7314 20.683Z" fill="#0068FF"></path>
+						</g>
+						<defs>
+							<linearGradient id="paint4_linear" x1="22" y1="0" x2="22" y2="44" gradientUnits="userSpaceOnUse">
+								<stop offset="50%" stop-color="#3985f7"></stop>
+								<stop offset="100%" stop-color="#1272e8"></stop>
+							</linearGradient>
+							<clipPath id="clip0">
+								<rect width="26.3641" height="24.2" fill="white" transform="translate(8.78906 9.90234)"></rect>
+							</clipPath>
+						</defs>
+					</svg>
+					<span class="tooltip-text">Chat với chúng tôi qua Zalo</span>
+				</a>
+			</li>
+			<li class="addThis_item">
+				<a class="addThis_item--icon" href="/lien-he" aria-label="Liên hệ">
+					<svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<circle cx="22" cy="22" r="22" fill="url(#paint5_linear)"></circle>
+						<path class="down" d="M22 10C17.0374 10 13 13.7367 13 18.3297C13 24.0297 21.0541 32.3978 21.397 32.7512C21.7191 33.0832 22.2815 33.0826 22.603 32.7512C22.9459 32.3978 31 24.0297 31 18.3297C30.9999 13.7367 26.9626 10 22 10ZM22 22.5206C19.5032 22.5206 17.4719 20.6406 17.4719 18.3297C17.4719 16.0188 19.5032 14.1388 22 14.1388C24.4968 14.1388 26.528 16.0189 26.528 18.3297C26.528 20.6406 24.4968 22.5206 22 22.5206Z" fill="white"></path>
+						<defs>
+							<linearGradient id="paint5_linear" x1="22" y1="0" x2="22" y2="44" gradientUnits="userSpaceOnUse">
+								<stop offset="50%" stop-color="#fecf72"></stop>
+								<stop offset="100%" stop-color="#ef9f00"></stop>
+							</linearGradient>
+						</defs>
+					</svg>
+					<span class="tooltip-text">Thông tin cửa hàng</span>
+				</a>
+			</li>
+		</ul>	
+	</div>
+</div>
+<div class="addThis_iconContact">
+	<div class="box-item item-contact">
+		<div class="svgico">
+			<svg width="34" height="35" viewBox="0 0 34 35" xmlns="http://www.w3.org/2000/svg"> <path d="M4.35522 31V25.416H5.41122V30.064H7.61122V31H4.35522ZM8.97509 26.216C8.76176 26.216 8.60709 26.168 8.51109 26.072C8.42043 25.976 8.37509 25.8533 8.37509 25.704V25.544C8.37509 25.3947 8.42043 25.272 8.51109 25.176C8.60709 25.08 8.76176 25.032 8.97509 25.032C9.18309 25.032 9.33509 25.08 9.43109 25.176C9.52709 25.272 9.57509 25.3947 9.57509 25.544V25.704C9.57509 25.8533 9.52709 25.976 9.43109 26.072C9.33509 26.168 9.18309 26.216 8.97509 26.216ZM8.46309 26.824H9.48709V31H8.46309V26.824ZM12.834 24.712L13.842 25.944L13.33 26.344L12.37 25.424L11.41 26.344L10.898 25.944L11.906 24.712H12.834ZM12.362 31.096C12.0527 31.096 11.7754 31.0453 11.53 30.944C11.29 30.8373 11.0847 30.6907 10.914 30.504C10.7487 30.312 10.6207 30.0827 10.53 29.816C10.4394 29.544 10.394 29.24 10.394 28.904C10.394 28.5733 10.4367 28.2747 10.522 28.008C10.6127 27.7413 10.7407 27.5147 10.906 27.328C11.0714 27.136 11.274 26.9893 11.514 26.888C11.754 26.7813 12.026 26.728 12.33 26.728C12.6554 26.728 12.938 26.784 13.178 26.896C13.418 27.008 13.6154 27.16 13.77 27.352C13.9247 27.544 14.0394 27.768 14.114 28.024C14.194 28.2747 14.234 28.544 14.234 28.832V29.168H11.458V29.272C11.458 29.576 11.5434 29.8213 11.714 30.008C11.8847 30.1893 12.138 30.28 12.474 30.28C12.73 30.28 12.938 30.2267 13.098 30.12C13.2634 30.0133 13.41 29.8773 13.538 29.712L14.09 30.328C13.9194 30.568 13.6847 30.7573 13.386 30.896C13.0927 31.0293 12.7514 31.096 12.362 31.096ZM12.346 27.496C12.074 27.496 11.858 27.5867 11.698 27.768C11.538 27.9493 11.458 28.184 11.458 28.472V28.536H13.17V28.464C13.17 28.176 13.098 27.944 12.954 27.768C12.8154 27.5867 12.6127 27.496 12.346 27.496ZM15.135 31V26.824H16.159V27.52H16.199C16.2843 27.296 16.4176 27.1093 16.599 26.96C16.7856 26.8053 17.0416 26.728 17.367 26.728C17.799 26.728 18.1296 26.8693 18.359 27.152C18.5883 27.4347 18.703 27.8373 18.703 28.36V31H17.679V28.464C17.679 28.1653 17.6256 27.9413 17.519 27.792C17.4123 27.6427 17.2363 27.568 16.991 27.568C16.8843 27.568 16.7803 27.584 16.679 27.616C16.583 27.6427 16.495 27.6853 16.415 27.744C16.3403 27.7973 16.279 27.8667 16.231 27.952C16.183 28.032 16.159 28.128 16.159 28.24V31H15.135ZM21.7287 25.08H22.7527V27.52H22.7927C22.8781 27.296 23.0114 27.1093 23.1927 26.96C23.3794 26.8053 23.6354 26.728 23.9607 26.728C24.3927 26.728 24.7234 26.8693 24.9527 27.152C25.1821 27.4347 25.2967 27.8373 25.2967 28.36V31H24.2727V28.464C24.2727 28.1653 24.2194 27.9413 24.1127 27.792C24.0061 27.6427 23.8301 27.568 23.5847 27.568C23.4781 27.568 23.3741 27.584 23.2727 27.616C23.1767 27.6427 23.0887 27.6853 23.0087 27.744C22.9341 27.7973 22.8727 27.8667 22.8247 27.952C22.7767 28.032 22.7527 28.128 22.7527 28.24V31H21.7287V25.08ZM28.5918 24.712L29.5998 25.944L29.0878 26.344L28.1278 25.424L27.1678 26.344L26.6558 25.944L27.6638 24.712H28.5918ZM28.1198 31.096C27.8105 31.096 27.5332 31.0453 27.2878 30.944C27.0478 30.8373 26.8425 30.6907 26.6718 30.504C26.5065 30.312 26.3785 30.0827 26.2878 29.816C26.1972 29.544 26.1518 29.24 26.1518 28.904C26.1518 28.5733 26.1945 28.2747 26.2798 28.008C26.3705 27.7413 26.4985 27.5147 26.6638 27.328C26.8292 27.136 27.0318 26.9893 27.2718 26.888C27.5118 26.7813 27.7838 26.728 28.0878 26.728C28.4132 26.728 28.6958 26.784 28.9358 26.896C29.1758 27.008 29.3732 27.16 29.5278 27.352C29.6825 27.544 29.7972 27.768 29.8718 28.024C29.9518 28.2747 29.9918 28.544 29.9918 28.832V29.168H27.2158V29.272C27.2158 29.576 27.3012 29.8213 27.4718 30.008C27.6425 30.1893 27.8958 30.28 28.2318 30.28C28.4878 30.28 28.6958 30.2267 28.8558 30.12C29.0212 30.0133 29.1678 29.8773 29.2958 29.712L29.8478 30.328C29.6772 30.568 29.4425 30.7573 29.1438 30.896C28.8505 31.0293 28.5092 31.096 28.1198 31.096ZM28.1038 27.496C27.8318 27.496 27.6158 27.5867 27.4558 27.768C27.2958 27.9493 27.2158 28.184 27.2158 28.472V28.536H28.9278V28.464C28.9278 28.176 28.8558 27.944 28.7118 27.768C28.5732 27.5867 28.3705 27.496 28.1038 27.496ZM28.1038 32.552C27.8958 32.552 27.7465 32.5067 27.6558 32.416C27.5705 32.3307 27.5278 32.2213 27.5278 32.088V31.912C27.5278 31.7787 27.5705 31.6667 27.6558 31.576C27.7465 31.4907 27.8958 31.448 28.1038 31.448C28.3118 31.448 28.4585 31.4907 28.5438 31.576C28.6345 31.6667 28.6798 31.7787 28.6798 31.912V32.088C28.6798 32.2213 28.6345 32.3307 28.5438 32.416C28.4585 32.5067 28.3118 32.552 28.1038 32.552Z"></path> <path d="M27.2212 0H10.7532C9.76511 0 8.97461 0.834345 8.97461 1.82643V12.334C8.97461 13.3487 9.78701 14.1604 10.7532 14.1604H22.1051L24.6741 16.8211C24.7839 16.9338 24.9157 17.0015 25.0693 17.0015C25.3768 17.0015 25.6402 16.7535 25.6402 16.4153V14.1604H27.2212C28.2092 14.1604 28.9997 13.3261 28.9997 12.334V1.82643C28.9997 0.811779 28.1873 0 27.2212 0ZM13.2783 9.04195C12.378 9.04195 11.6315 8.2753 11.6315 7.35077C11.6315 6.42631 12.378 5.65966 13.2783 5.65966C14.1785 5.65966 14.925 6.42631 14.925 7.35077C14.925 8.2753 14.2005 9.04195 13.2783 9.04195ZM19.0531 9.04195C18.1528 9.04195 17.4062 8.2753 17.4062 7.35077C17.4062 6.42631 18.1528 5.65966 19.0531 5.65966C19.9533 5.65966 20.6998 6.42631 20.6998 7.35077C20.6998 8.2753 19.9533 9.04195 19.0531 9.04195ZM24.8059 9.04195C23.9056 9.04195 23.1591 8.2753 23.1591 7.35077C23.1591 6.42631 23.9056 5.65966 24.8059 5.65966C25.7061 5.65966 26.4526 6.42631 26.4526 7.35077C26.4526 8.2753 25.7061 9.04195 24.8059 9.04195Z"></path> <path d="M7.9649 12.3782V8.79297H6.16437C5.52762 8.79297 5.00066 9.33418 5.00066 9.98807V16.8878C4.97869 17.5868 5.50564 18.128 6.16437 18.128H7.19637V19.6162C7.19637 19.8192 7.37202 19.9995 7.56964 19.9995C7.67944 19.9995 7.76727 19.9544 7.83312 19.8868L9.52385 18.1505H16.9894C17.6261 18.1505 18.1531 17.6094 18.1531 16.9555V15.2418H10.7535C9.2165 15.2418 7.9649 13.9566 7.9649 12.3782Z"></path></svg>
+			<span class="svgico--close">
+				<svg viewBox="0 0 19 19" role="presentation"><path d="M9.1923882 8.39339828l7.7781745-7.7781746 1.4142136 1.41421357-7.7781746 7.77817459 7.7781746 7.77817456L16.9705627 19l-7.7781745-7.7781746L1.41421356 19 0 17.5857864l7.7781746-7.77817456L0 2.02943725 1.41421356.61522369 9.1923882 8.39339828z" fill-rule="evenodd"></path></svg>			</span>
+		</div>
+	</div>
+</div>
+<script src="/assets/js/layout-contact.js" asp-append-version="true"></script>
+		
+
+		
+
+
+<a target="_blank" class="livechat-mes" href="https://m.me/104935644706138">
+	<img src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/messenger.svg" alt="Messenger">
+</a>
+
+
+	<script src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/appbulk-available-notice-variant-change.js" type="text/javascript"></script>
+@await RenderSectionAsync("Scripts", required: false)
+@await Html.PartialAsync("_ChatWidget")
+</body>
+</html>

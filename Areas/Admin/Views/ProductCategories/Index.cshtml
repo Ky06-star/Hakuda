@@ -1,0 +1,58 @@
+@model List<Hakuda.Models.CategoryRow>
+@functions {
+    // Ghi tối đa 3 mục, phần còn lại rút gọn (rê chuột vào ô để xem đủ)
+    string Short(List<string> items) => string.Join(", ", items.Take(3)) + (items.Count > 3 ? $" và {items.Count - 3} mục khác" : "");
+}
+@{
+    ViewData["Title"] = "Quản lý danh mục sản phẩm";
+}
+
+<div class="content-wrapper">
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6"><h1>Quản lý danh mục sản phẩm</h1></div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="/Admin">Home</a></li>
+                        <li class="breadcrumb-item active">danh mục sản phẩm</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="content">
+        <div class="container-fluid">
+            @if (TempData["CateMsg"] != null)
+            {
+                <div class="alert alert-info">@TempData["CateMsg"]</div>
+            }
+            <div class="card">
+                <div class="card-header"><h3 class="card-title"><a asp-action="Create">Thêm mới</a></h3></div>
+                <div class="card-body table-responsive p-0">
+                    <table class="table table-hover text-nowrap">
+                        <thead><tr><th>STT</th><th>Tiêu đề</th><th>Alias</th><th>Danh mục cha</th><th>Thương hiệu</th><th>Loại sản phẩm</th><th class="text-center">Số sản phẩm</th><th>Vị trí</th><th>Hiện</th><th></th></tr></thead>
+                        <tbody>
+                            @{ int i = 1; }
+                            @foreach (var row in Model)
+                            {
+                                var item = row.Category;
+                                <tr>
+                                    <td>@(i++)</td><td style="padding-left:@(12 + row.Level * 22)px">@(row.Level > 0 ? "— " : "")@item.Title</td><td>@item.Alias</td><td>@row.ParentTitle</td>
+                                    <td style="white-space:normal;min-width:190px" title="@string.Join(", ", row.Brands)">@Short(row.Brands)</td>
+                                    <td style="white-space:normal;min-width:190px" title="@string.Join(", ", row.ProductTypes)">@Short(row.ProductTypes)</td>
+                                    <td class="text-center">@row.ProductCount</td><td>@item.Position</td><td><input type="checkbox" disabled checked="@item.IsActive" /></td>
+                                    <td>
+                                        <a asp-action="Edit" asp-route-id="@item.CategoryProductId" class="btn btn-primary btn-sm">Sửa</a>
+                                        <a asp-action="Details" asp-route-id="@item.CategoryProductId" class="btn btn-info btn-sm">Chi tiết</a>
+                                        <a asp-action="Delete" asp-route-id="@item.CategoryProductId" class="btn btn-danger btn-sm">Xoá</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

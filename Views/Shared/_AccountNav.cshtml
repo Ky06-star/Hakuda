@@ -1,0 +1,8 @@
+@model string
+@* Model: trang đang mở, "info" hoặc "orders" *@
+<nav class="ck-panel ck-nav" aria-label="Tài khoản">
+    <p class="ck-nav-name">@Context.Session.GetString("CustomerName")</p>
+    <a href="/tai-khoan/don-hang" class="@(Model == "orders" ? "on" : null)" aria-current="@(Model == "orders" ? "page" : null)">Đơn hàng của tôi</a>
+    <a href="/tai-khoan" class="@(Model == "info" ? "on" : null)" aria-current="@(Model == "info" ? "page" : null)">Thông tin cá nhân</a>
+    <a href="/dang-xuat">Đăng xuất</a>
+</nav>

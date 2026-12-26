@@ -1,0 +1,42 @@
+@{
+    ViewData["Title"] = "Đăng ký - HAKUDA";
+
+    // Giữ lại những gì khách đã nhập khi trang báo lỗi (trừ mật khẩu)
+    string Old(string name) => Context.Request.HasFormContentType ? Context.Request.Form[name].ToString() : "";
+}
+<section class="section">
+    <div class="container">
+        <div class="wrap_background_aside page_login">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 col-sm-12 col-12 col-xl-4 offset-xl-4 offset-lg-4 offset-md-3">
+                    <div class="page-login pagecustome clearfix">
+                        <div class="wpx">
+                            <h1 class="title_heads a-center"><span>Đăng ký</span></h1>
+                            <span class="block a-center dkm margin-top-10">Đã có tài khoản, đăng nhập <a href="/dang-nhap" class="btn-link-style btn-register">tại đây</a></span>
+                            <div id="login" class="section">
+                                <form method="post" action="/dang-ky" id="customer_register">
+                                    <div class="form-signup" style="color:red;">@ViewBag.Error</div>
+                                    <div class="form-signup clearfix">
+                                        <fieldset class="form-group"><input type="text" class="form-control form-control-lg" name="fullName" value="@Old("fullName")" maxlength="50" placeholder="Họ và tên" required /></fieldset>
+                                        <fieldset class="form-group"><input type="email" class="form-control form-control-lg" name="email" value="@Old("email")" maxlength="50" placeholder="Email" required /></fieldset>
+                                        <fieldset class="form-group"><input type="text" class="form-control form-control-lg" name="phone" value="@Old("phone")" maxlength="15" placeholder="Số điện thoại" /></fieldset>
+                                        <fieldset class="form-group"><input type="text" class="form-control form-control-lg" name="username" value="@Old("username")" minlength="3" maxlength="50" placeholder="Tên đăng nhập" required /></fieldset>
+                                        <fieldset class="form-group"><input type="password" class="form-control form-control-lg" id="Password" name="password" placeholder="Mật khẩu (ít nhất 8 ký tự)" minlength="8" autocomplete="new-password" required /></fieldset>
+                                        <fieldset class="form-group"><input type="password" class="form-control form-control-lg" id="ConfirmPassword" name="confirmPassword" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required /></fieldset>
+                                        <div class="pull-xs-left"><input class="btn btn-style btn_50" type="submit" value="Đăng ký" onclick="return document.getElementById('Password').value === document.getElementById('ConfirmPassword').value || (alert('Mật khẩu nhập lại không khớp'), false);" /></div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/breadcrumb_style.scss.css" />
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/style_page.scss.css" />
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/account_oder_style.scss.css" />
+}

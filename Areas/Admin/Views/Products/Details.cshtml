@@ -1,0 +1,53 @@
+@model Hakuda.Models.TbProduct
+@{
+    ViewData["Title"] = "Chi tiết";
+}
+
+<div class="content-wrapper">
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6"><h1>Chi tiết sản phẩm</h1></div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="/Admin">Home</a></li>
+                        <li class="breadcrumb-item active">sản phẩm</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="content">
+        <div class="container-fluid">
+            <div class="card">
+                <div class="card-header"><h3 class="card-title">Chi tiết sản phẩm</h3></div>
+                <div class="card-body">
+                    <dl class="row">
+                    <dt class="col-sm-3">Tiêu đề</dt><dd class="col-sm-9">@Model.Title</dd>
+                    <dt class="col-sm-3">Alias (bỏ trống để tự sinh)</dt><dd class="col-sm-9">@Model.Alias</dd>
+                    <dt class="col-sm-3">Danh mục</dt><dd class="col-sm-9">@Model.CategoryProduct?.Title</dd>
+                    <dt class="col-sm-3">Thương hiệu</dt><dd class="col-sm-9">@Model.Brand</dd>
+                    <dt class="col-sm-3">Loại sản phẩm</dt><dd class="col-sm-9">@Model.ProductType</dd>
+                    <dt class="col-sm-3">Ảnh</dt><dd class="col-sm-9"><img src="@Model.Image" style="max-width:200px" /></dd>
+                    <dt class="col-sm-3">Mô tả</dt><dd class="col-sm-9">@Model.Description</dd>
+                    <dt class="col-sm-3">Chi tiết</dt><dd class="col-sm-9">@Html.Raw(Model.Detail)</dd>
+                    <dt class="col-sm-3">Giá</dt><dd class="col-sm-9">@Model.Price</dd>
+                    <dt class="col-sm-3">Giá giảm (0 nếu không giảm)</dt><dd class="col-sm-9">@Model.PriceSale</dd>
+                    <dt class="col-sm-3">Số lượng</dt><dd class="col-sm-9">@Model.Quantity</dd>
+                    <dt class="col-sm-3">Tồn kho</dt><dd class="col-sm-9">@Model.UnitInStock</dd>
+                    <dt class="col-sm-3">SKU</dt><dd class="col-sm-9">@Model.Sku</dd>
+                    <dt class="col-sm-3">Sao</dt><dd class="col-sm-9">@Model.Star</dd>
+                    <dt class="col-sm-3">SP mới</dt><dd class="col-sm-9"><input type="checkbox" disabled checked="@Model.IsNew" /></dd>
+                    <dt class="col-sm-3">Bán chạy</dt><dd class="col-sm-9"><input type="checkbox" disabled checked="@Model.IsBestSeller" /></dd>
+                    <dt class="col-sm-3">Pre-order</dt><dd class="col-sm-9"><input type="checkbox" disabled checked="@Model.IsPreOrder" /></dd>
+                    <dt class="col-sm-3">Hiện</dt><dd class="col-sm-9"><input type="checkbox" disabled checked="@Model.IsActive" /></dd>
+                    </dl>
+                </div>
+                <div class="card-footer">
+                    <a asp-action="Edit" asp-route-id="@Model.ProductId" class="btn btn-primary">Sửa</a>
+                    <a asp-action="Index" class="btn btn-default">Quay lại</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

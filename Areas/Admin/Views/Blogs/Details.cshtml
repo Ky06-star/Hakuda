@@ -1,0 +1,45 @@
+@model Hakuda.Models.TbBlog
+@{
+    ViewData["Title"] = "Chi tiết";
+}
+
+<div class="content-wrapper">
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6"><h1>Chi tiết bài viết</h1></div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="/Admin">Home</a></li>
+                        <li class="breadcrumb-item active">bài viết</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="content">
+        <div class="container-fluid">
+            <div class="card">
+                <div class="card-header"><h3 class="card-title">Chi tiết bài viết</h3></div>
+                <div class="card-body">
+                    <dl class="row">
+                    <dt class="col-sm-3">Tiêu đề</dt><dd class="col-sm-9">@Model.Title</dd>
+                    <dt class="col-sm-3">Alias (bỏ trống để tự sinh)</dt><dd class="col-sm-9">@Model.Alias</dd>
+                    <dt class="col-sm-3">Chuyên mục</dt><dd class="col-sm-9">@Model.CategoryId</dd>
+                    <dt class="col-sm-3">Ảnh</dt><dd class="col-sm-9"><img src="@Model.Image" style="max-width:200px" /></dd>
+                    <dt class="col-sm-3">Mô tả ngắn</dt><dd class="col-sm-9">@Model.Description</dd>
+                    <dt class="col-sm-3">Nội dung</dt><dd class="col-sm-9">@Html.Raw(Model.Detail)</dd>
+                    <dt class="col-sm-3">SEO title</dt><dd class="col-sm-9">@Model.SeoTitle</dd>
+                    <dt class="col-sm-3">SEO description</dt><dd class="col-sm-9">@Model.SeoDescription</dd>
+                    <dt class="col-sm-3">SEO keywords</dt><dd class="col-sm-9">@Model.SeoKeywords</dd>
+                    <dt class="col-sm-3">Hiện</dt><dd class="col-sm-9"><input type="checkbox" disabled checked="@Model.IsActive" /></dd>
+                    </dl>
+                </div>
+                <div class="card-footer">
+                    <a asp-action="Edit" asp-route-id="@Model.BlogId" class="btn btn-primary">Sửa</a>
+                    <a asp-action="Index" class="btn btn-default">Quay lại</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

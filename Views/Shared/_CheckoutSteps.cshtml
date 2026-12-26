@@ -1,0 +1,13 @@
+@model int
+@{
+    // Bước hiện tại: 1 = giỏ hàng, 2 = thanh toán, 4 = đã xong cả ba bước
+    var steps = new[] { "Giỏ hàng", "Thanh toán", "Hoàn tất" };
+}
+<ol class="ck-steps" aria-label="Các bước đặt hàng">
+    @for (int i = 1; i <= steps.Length; i++)
+    {
+        <li class="@(i < Model ? "done" : i == Model ? "now" : "")" aria-current="@(i == Model ? "step" : null)">
+            <span class="no">@(i < Model ? "✓" : i.ToString())</span>@steps[i - 1]
+        </li>
+    }
+</ol>

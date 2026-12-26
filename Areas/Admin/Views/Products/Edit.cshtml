@@ -1,0 +1,184 @@
+@model Hakuda.Models.TbProduct
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Sửa sản phẩm";
+}
+
+<div class="content-wrapper">
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6"><h1>Sửa sản phẩm</h1></div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="/Admin">Home</a></li>
+                        <li class="breadcrumb-item active">sản phẩm</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="content">
+        <div class="container-fluid">
+            <div class="card card-primary">
+                <div class="card-header"><h3 class="card-title">Sửa sản phẩm</h3></div>
+                <form asp-action="Edit" method="post">
+                    <div class="card-body">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" name="id" value="@Model.ProductId" />
+                        <div class="form-group">
+                            <label asp-for="Title" class="control-label">Tiêu đề</label>
+                            <input asp-for="Title" class="form-control" type="text" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Alias" class="control-label">Alias (bỏ trống để tự sinh)</label>
+                            <input asp-for="Alias" class="form-control" type="text" />
+                            <span asp-validation-for="Alias" class="text-danger"></span>
+                        </div>
+                        <partial name="_ProductGroup" />
+                        <div class="form-group">
+                            <label asp-for="Image" class="control-label">Ảnh</label>
+                            <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <button type="button" class="btn btn-success" onclick="openDialog()">Choose a picture</button>
+                                </div>
+                                <input type="text" class="form-control" id="file_input" asp-for="Image" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Description" class="control-label">Mô tả</label>
+                            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Detail" class="control-label">Chi tiết</label>
+                            <textarea asp-for="Detail" class="form-control"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Price" class="control-label">Giá</label>
+                            <input asp-for="Price" class="form-control" type="number" min="0" />
+                            <span asp-validation-for="Price" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="PriceSale" class="control-label">Giá giảm (0 nếu không giảm)</label>
+                            <input asp-for="PriceSale" class="form-control" type="number" min="0" />
+                            <span asp-validation-for="PriceSale" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Quantity" class="control-label">Số lượng</label>
+                            <input asp-for="Quantity" class="form-control" type="number" min="0" />
+                            <span asp-validation-for="Quantity" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="UnitInStock" class="control-label">Tồn kho</label>
+                            <input asp-for="UnitInStock" class="form-control" type="number" min="0" />
+                            <span asp-validation-for="UnitInStock" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Sku" class="control-label">SKU</label>
+                            <input asp-for="Sku" class="form-control" type="text" />
+                            <span asp-validation-for="Sku" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Star" class="control-label">Sao</label>
+                            <input asp-for="Star" class="form-control" type="number" min="0" />
+                            <span asp-validation-for="Star" class="text-danger"></span>
+                        </div>
+                        <div class="form-group form-check">
+                            <label class="form-check-label"><input class="form-check-input" asp-for="IsNew" /> SP mới</label>
+                        </div>
+                        <div class="form-group form-check">
+                            <label class="form-check-label"><input class="form-check-input" asp-for="IsBestSeller" /> Bán chạy</label>
+                        </div>
+                        <div class="form-group form-check">
+                            <label class="form-check-label"><input class="form-check-input" asp-for="IsPreOrder" /> Pre-order</label>
+                        </div>
+                        <div class="form-group form-check">
+                            <label class="form-check-label"><input class="form-check-input" asp-for="IsActive" /> Hiện</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="submit" value="Lưu" class="btn btn-primary" />
+                            <a asp-action="Index" class="btn btn-default">Quay lại</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="card card-info mt-3" id="gallery">
+                <div class="card-header"><h3 class="card-title">Hình ảnh sản phẩm (@(((List<TbProductImage>)ViewBag.Images).Count))</h3></div>
+                <div class="card-body">
+                    @if (TempData["ImgMsg"] != null)
+                    {
+                        <div class="alert alert-info">@TempData["ImgMsg"]</div>
+                    }
+                    <p class="text-muted">Ảnh đầu tiên là ảnh chính. Bạn có thể tải ảnh mới, chọn từ thư viện, đổi ảnh, đổi thứ tự hoặc xoá bớt ảnh.</p>
+                    <div class="row">
+                        @{
+                            var images = (List<TbProductImage>)ViewBag.Images;
+                        }
+                        @foreach (var img in images)
+                        {
+                            bool isMain = img.Image == Model.Image;
+                            <div class="col-6 col-md-4 col-lg-2 mb-3">
+                                <div class="border rounded p-2 h-100 text-center @(isMain ? "border-success" : "")">
+                                    <a href="@img.Image" target="_blank"><img src="@img.Image" class="img-fluid mb-2" style="height:120px;object-fit:contain" alt="" /></a>
+                                    @if (isMain) { <div><span class="badge badge-success mb-1">Ảnh chính</span></div> }
+                                    <div class="small text-muted text-truncate mb-1" title="@img.Image">@System.IO.Path.GetFileName(img.Image)</div>
+
+                                    <div class="btn-group btn-group-sm mb-1">
+                                        <form asp-action="MoveImage" method="post" class="d-inline"><input type="hidden" name="id" value="@img.ImageId" /><input type="hidden" name="dir" value="-1" /><button type="submit" class="btn btn-outline-secondary" title="Đưa lên trước">&larr;</button></form>
+                                        <form asp-action="MoveImage" method="post" class="d-inline"><input type="hidden" name="id" value="@img.ImageId" /><input type="hidden" name="dir" value="1" /><button type="submit" class="btn btn-outline-secondary" title="Đưa ra sau">&rarr;</button></form>
+                                    </div>
+                                    <div class="d-flex flex-column">
+                                        @if (!isMain)
+                                        {
+                                            <form asp-action="SetMainImage" method="post" class="mb-1"><input type="hidden" name="id" value="@img.ImageId" /><button type="submit" class="btn btn-sm btn-outline-success btn-block">Đặt làm ảnh chính</button></form>
+                                        }
+                                        <form id="replace-form-@img.ImageId" asp-action="ReplaceImage" method="post" class="mb-1">
+                                            <input type="hidden" name="id" value="@img.ImageId" />
+                                            <input type="hidden" name="imagePath" value="" />
+                                            <button type="button" class="btn btn-sm btn-outline-primary btn-block" onclick="pickAndSubmit('replace-form-@img.ImageId')">Đổi ảnh</button>
+                                        </form>
+                                        <form asp-action="DeleteImage" method="post" onsubmit="return confirm('Xoá ảnh này khỏi sản phẩm?');">
+                                            <input type="hidden" name="id" value="@img.ImageId" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger btn-block">Xoá ảnh</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        @if (images.Count == 0)
+                        {
+                            <div class="col-12"><div class="alert alert-warning">Sản phẩm chưa có ảnh nào.</div></div>
+                        }
+                    </div>
+
+                    <hr />
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <form asp-action="UploadImages" method="post" enctype="multipart/form-data" class="form-inline">
+                                <input type="hidden" name="productId" value="@Model.ProductId" />
+                                <input type="file" name="files" multiple accept="image/jpeg,image/png,image/webp,image/gif" class="form-control-file mr-2" required />
+                                <button type="submit" class="btn btn-info">Tải ảnh từ máy lên</button>
+                            </form>
+                            <small class="text-muted">jpg, png, webp, gif, tối đa 5MB mỗi ảnh. Chọn được nhiều ảnh cùng lúc.</small>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <form id="add-form" asp-action="AddImage" method="post">
+                                <input type="hidden" name="productId" value="@Model.ProductId" />
+                                <input type="hidden" name="imagePath" value="" />
+                                <button type="button" class="btn btn-success" onclick="pickAndSubmit('add-form')">Chọn ảnh từ thư viện file</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_Editors" />
+    <script src="/assets/js/admin-product-group.js" asp-append-version="true"></script>
+    <script src="/assets/js/admin-product-images.js" asp-append-version="true"></script>
+}

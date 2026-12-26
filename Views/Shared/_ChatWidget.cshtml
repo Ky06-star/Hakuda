@@ -1,0 +1,36 @@
+﻿<style>
+    #hk-chat-btn { position: fixed; left: 20px; bottom: 20px; width: 58px; height: 58px; border-radius: 50%; border: 0; background: #e53935; color: #fff; font-size: 26px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.3); z-index: 9998; }
+    #hk-chat-box { position: fixed; left: 20px; bottom: 90px; width: 340px; max-width: calc(100vw - 40px); height: 460px; max-height: calc(100vh - 120px); background: #fff; border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.3); display: none; flex-direction: column; overflow: hidden; z-index: 9999; font-size: 14px; }
+    #hk-chat-box.open { display: flex; }
+    #hk-chat-head { background: #e53935; color: #fff; padding: 12px 14px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    #hk-chat-head span { cursor: pointer; font-size: 20px; line-height: 1; }
+    #hk-chat-msgs { flex: 1; overflow-y: auto; padding: 12px; background: #f6f6f6; }
+    .hk-msg { max-width: 85%; padding: 8px 12px; border-radius: 12px; margin-bottom: 8px; line-height: 1.45; white-space: pre-wrap; word-wrap: break-word; }
+    .hk-msg.bot { background: #fff; border: 1px solid #e5e5e5; }
+    .hk-msg.user { background: #e53935; color: #fff; margin-left: auto; }
+    .hk-prods { display: grid; gap: 8px; margin-bottom: 12px; }
+    .hk-prod { display: flex; gap: 10px; align-items: center; padding: 8px; background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; color: #222; text-decoration: none; }
+    .hk-prod:hover, .hk-prod:focus-visible { border-color: #e53935; color: #222; text-decoration: none; }
+    .hk-prod img { flex: none; width: 72px; height: 72px; object-fit: cover; border-radius: 8px; background: #f0f0f0; }
+    .hk-prod-info { display: block; min-width: 0; }
+    .hk-prod-info span { display: block; line-height: 1.35; }
+    .hk-prod-info .hk-prod-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 600; }
+    .hk-prod-price { color: #c62828; font-weight: 600; margin-top: 2px; }
+    .hk-prod-status { color: #666; font-size: 12px; }
+    #hk-chat-form { display: flex; border-top: 1px solid #e5e5e5; }
+    #hk-chat-input { flex: 1; border: 0; padding: 12px; outline: none; font-size: 14px; }
+    #hk-chat-send { border: 0; background: #e53935; color: #fff; padding: 0 16px; cursor: pointer; }
+    #hk-chat-send:disabled { background: #bbb; }
+</style>
+
+<button id="hk-chat-btn" type="button" title="Chat với HAKUDA">💬</button>
+<div id="hk-chat-box">
+    <div id="hk-chat-head">Tư vấn HAKUDA <span id="hk-chat-close">×</span></div>
+    <div id="hk-chat-msgs"></div>
+    <form id="hk-chat-form">
+        <input id="hk-chat-input" type="text" maxlength="500" placeholder="Nhập câu hỏi của bạn..." autocomplete="off" />
+        <button id="hk-chat-send" type="submit">Gửi</button>
+    </form>
+</div>
+
+<script src="/assets/js/chat-widget.js" asp-append-version="true"></script>

@@ -1,0 +1,187 @@
+@model TbProduct
+@{
+    ViewData["Title"] = Model.Title + " - HAKUDA";
+    var related = (List<TbProduct>)ViewBag.productRelated;
+    var reviews = (List<TbProductReview>)ViewBag.productReview;
+    var images = Model.TbProductImages.OrderBy(i => i.Position).Select(i => i.Image).ToList();
+    if (images.Count == 0 && !string.IsNullOrEmpty(Model.Image)) { images.Add(Model.Image); }
+    int price = Function.EffectivePrice(Model.Price, Model.PriceSale);
+    int percent = Function.DiscountPercent(Model.Price, Model.PriceSale);
+    int stock = Math.Max(Model.Quantity ?? 0, 0);
+    bool soldOut = !Model.IsPreOrder && stock <= 0;
+    int maxQty = Model.IsPreOrder ? 999 : Math.Max(stock, 1);
+}
+<section class="product layout-product">
+    <div class="container">
+        <div class="details-product">
+            <div class="row">
+                <div class="product-detail-left product-images col-12 col-md-5 col-lg-6">
+                    <div class="product-image-block relative">
+                        <div class="swiper-container gallery-top">
+                            <div class="swiper-wrapper" id="lightgallery">
+                                @for (int i = 0; i < images.Count; i++)
+                                {
+                                    <a class="swiper-slide" data-hash="@i" href="@images[i]" title="Click để xem">
+                                        <img height="480" width="480" src="@images[i]" alt="@Model.Title" class="img-responsive mx-auto d-block" />
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                        <div class="swiper-container gallery-thumbs">
+                            <div class="swiper-wrapper">
+                                @for (int i = 0; i < images.Count; i++)
+                                {
+                                    <div class="swiper-slide" data-hash="@i">
+                                        <div class="p-100"><img height="80" width="80" src="@images[i]" alt="@Model.Title" /></div>
+                                    </div>
+                                }
+                            </div>
+                            <div class="swiper-button-next"></div>
+                            <div class="swiper-button-prev"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="details-pro col-12 col-md-7 col-lg-6">
+                    <h1 class="title-product">@Model.Title</h1>
+                    <div class="product-top clearfix">
+                        <div class="sku-product clearfix">
+                            <span class="variant-sku">Mã: <span class="a-sku">@Model.Sku</span></span>
+                        </div>
+                    </div>
+                    <div class="inventory_quantity">
+                        @if (!string.IsNullOrEmpty(Model.Brand))
+                        {
+                            <span class="mb-break">
+                                <span class="stock-brand-title">Thương hiệu:</span>
+                                <a href="/collection/all?brand=@Uri.EscapeDataString(Model.Brand)" class="a-stock" title="Xem sản phẩm của @Model.Brand">@Model.Brand</a>
+                            </span>
+                            <span class="line">&nbsp;|&nbsp;</span>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.ProductType))
+                        {
+                            <span class="mb-break">
+                                <span class="stock-brand-title">Loại sản phẩm:</span>
+                                <a href="/collection/all?type=@Uri.EscapeDataString(Model.ProductType)" class="a-stock" title="Xem loại @Model.ProductType">@Model.ProductType</a>
+                            </span>
+                            <span class="line">&nbsp;|&nbsp;</span>
+                        }
+                        <span class="mb-break">
+                            <span class="stock-brand-title">Tình trạng:</span>
+                            <span class="a-stock">@(Model.IsPreOrder ? "Đặt trước" : (stock > 0 ? (stock <= 10 ? "Còn hàng (chỉ còn " + stock + " sản phẩm)" : "Còn hàng") : "Hết hàng"))</span>
+                        </span>
+                    </div>
+                    <form method="post" action="/gio-hang/them" class="form-inline" id="hakuda-add-form">
+                        <input type="hidden" name="id" value="@Model.ProductId" />
+                        <div class="price-box clearfix">
+                            <div class="special-price">
+                                <span class="price product-price">@Function.FormatPrice(price)</span>
+                                @if (percent > 0)
+                                {
+                                    <span class="compare-price" style="text-decoration:line-through;margin-left:10px;color:#999">@Function.FormatPrice(Model.Price)</span>
+                                    <span class="smart" style="margin-left:6px">-@(percent)%</span>
+                                }
+                            </div>
+                        </div>
+                        <div class="form-product">
+                            <div class="clearfix form-group">
+                                <div class="flex-quantity">
+                                    <div class="custom custom-btn-number show">
+                                        <label>Số lượng:</label>
+                                        <div class="input_number_product">
+                                            <button class="btn_num num_1 button button_qty" onclick="var r=document.getElementById('qtym'); if(r.value>1) r.value--; return false;" type="button"><span>&minus;</span></button>
+                                            <input type="text" id="qtym" name="quantity" value="1" maxlength="3" class="form-control prd_quantity" onchange="var m=@maxQty; var v=parseInt(this.value)||1; if(v>m) v=m; if(v<1) v=1; this.value=v;" />
+                                            <button class="btn_num num_2 button button_qty" onclick="var r=document.getElementById('qtym'); if(+r.value < @maxQty) r.value++; return false;" type="button"><span>&plus;</span></button>
+                                        </div>
+                                    </div>
+                                    <div class="btn-mua button_actions clearfix">
+                                        @if (soldOut)
+                                        {
+                                            <button type="button" disabled class="btn btn_base normal_button btn_add_cart" style="opacity:.6;cursor:not-allowed">
+                                                <span class="txt-main text_1">Hết hàng</span>
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="btn btn_base normal_button btn_add_cart">
+                                                <span class="txt-main text_1">Thêm vào giỏ hàng</span>
+                                            </button>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="col-lg-9 col-col-md-9 col-sm-12 col-xs-12">
+                    <div id="danh-gia" style="scroll-margin-top:170px"></div>
+                    @if (TempData["ReviewMsg"] != null)
+                    {
+                        <div class="alert alert-warning" role="status">@TempData["ReviewMsg"]</div>
+                    }
+                    <div class="product-tab e-tabs not-dqtab">
+                        <ul class="tabs tabs-title clearfix" role="tablist">
+                            <li class="tab-link active" data-tab="#tab-1" role="tab" tabindex="0" aria-selected="true" aria-controls="tab-1"><h3>Mô tả sản phẩm</h3></li>
+                            <li class="tab-link" data-tab="#tab-2" role="tab" tabindex="0" aria-selected="false" aria-controls="tab-2"><h3>Đánh giá (@reviews.Count)</h3></li>
+                        </ul>
+                        <div class="tab-float">
+                            <div id="tab-1" class="tab-content active content_extab">
+                                <div class="rte product_getcontent">
+                                    <div id="content">@Html.Raw(Model.Detail)</div>
+                                </div>
+                            </div>
+                            <div id="tab-2" class="tab-content content_extab">
+                                <div class="rte">
+                                    <h4>@reviews.Count đánh giá</h4>
+                                    @foreach (var rv in reviews)
+                                    {
+                                        <div style="border-bottom:1px solid #eee;padding:8px 0">
+                                            <strong>@rv.Name</strong> <small>(@(rv.CreatedDate?.ToString("dd/MM/yyyy")))</small>
+                                            <div>@for (int s = 0; s < (rv.Star ?? 0); s++) { <span>★</span> }</div>
+                                            <p>@rv.Detail</p>
+                                        </div>
+                                    }
+                                    <h4 class="margin-top-15">Viết đánh giá</h4>
+                                    <form method="post" action="/product/review">
+                                        <input type="hidden" name="productId" value="@Model.ProductId" />
+                                        <div class="form-group"><input class="form-control" type="text" name="name" maxlength="50" placeholder="Họ tên" required /></div>
+                                        <div class="form-group"><input class="form-control" name="email" type="email" maxlength="50" placeholder="Email" /></div>
+                                        <div class="form-group">
+                                            <select class="form-control" name="star">
+                                                <option value="5">5 sao</option><option value="4">4 sao</option><option value="3">3 sao</option>
+                                                <option value="2">2 sao</option><option value="1">1 sao</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group"><textarea class="form-control" name="detail" rows="3" maxlength="200" placeholder="Nội dung đánh giá" required></textarea></div>
+                                        <button type="submit" class="btn btn_base">Gửi đánh giá</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="details-pro-3 col-12 col-md-12 col-lg-3">
+                    <div class="pro-right-stick">
+                        @if (related.Count > 0)
+                        {
+                            <partial name="_RelatedProducts" model="related.Take(5).ToList()" view-data='new ViewDataDictionary(ViewData) { ["Category"] = Model.CategoryProduct }' />
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/breadcrumb_style.scss.css" />
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/product_style.scss.css" />
+    <link rel="stylesheet" href="/assets/css/product-gallery.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/assets/css/product-description.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/assets/css/product-related.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <script src="/assets/js/product-gallery.js" asp-append-version="true"></script>
+    <script src="/assets/js/product-tabs.js" asp-append-version="true"></script>
+}

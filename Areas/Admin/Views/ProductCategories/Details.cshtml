@@ -1,0 +1,44 @@
+@model Hakuda.Models.TbProductCategory
+@{
+    ViewData["Title"] = "Chi tiết";
+}
+
+<div class="content-wrapper">
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6"><h1>Chi tiết danh mục sản phẩm</h1></div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="/Admin">Home</a></li>
+                        <li class="breadcrumb-item active">danh mục sản phẩm</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="content">
+        <div class="container-fluid">
+            <div class="card">
+                <div class="card-header"><h3 class="card-title">Chi tiết danh mục sản phẩm</h3></div>
+                <div class="card-body">
+                    <dl class="row">
+                    <dt class="col-sm-3">Tiêu đề</dt><dd class="col-sm-9">@Model.Title</dd>
+                    <dt class="col-sm-3">Alias (bỏ trống để tự sinh)</dt><dd class="col-sm-9">@Model.Alias</dd>
+                    <dt class="col-sm-3">Mô tả</dt><dd class="col-sm-9">@Model.Description</dd>
+                    <dt class="col-sm-3">Icon (đường dẫn ảnh)</dt><dd class="col-sm-9">@Model.Icon</dd>
+                    <dt class="col-sm-3">Vị trí</dt><dd class="col-sm-9">@Model.Position</dd>
+                    <dt class="col-sm-3">Danh mục cha</dt><dd class="col-sm-9">@ViewBag.ParentTitle</dd>
+                    <dt class="col-sm-3">Gom theo thương hiệu</dt><dd class="col-sm-9">@Model.Brand</dd>
+                    <dt class="col-sm-3">Gom theo loại sản phẩm</dt><dd class="col-sm-9">@Model.ProductType</dd>
+                    <dt class="col-sm-3">Hiện</dt><dd class="col-sm-9"><input type="checkbox" disabled checked="@Model.IsActive" /></dd>
+                    </dl>
+                </div>
+                <div class="card-footer">
+                    <a asp-action="Edit" asp-route-id="@Model.CategoryProductId" class="btn btn-primary">Sửa</a>
+                    <a asp-action="Index" class="btn btn-default">Quay lại</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

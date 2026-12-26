@@ -1,0 +1,45 @@
+@model Tuple<int, int>
+@{
+    int page = Model.Item1;
+    int total = Model.Item2;
+}
+@if (total > 1)
+{
+    <style>
+        .pagenav { margin: 24px 0; text-align: center; }
+        .pagenav .pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; list-style: none; padding: 0; margin: 0; }
+        .pagenav .pagination .page-item { display: inline-block; }
+        .pagenav .pagination .page-link { display: block; min-width: 38px; padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; color: #222; text-decoration: none; line-height: 1.2; }
+        .pagenav .pagination .page-item.active .page-link { background: #111; border-color: #111; color: #fff; }
+        .pagenav .pagination .page-item.disabled .page-link { opacity: .5; }
+    </style>
+    <div class="pagenav">
+        <nav class="collection-paginate clearfix relative nav_pagi w_100">
+            <ul class="pagination clearfix">
+                @if (page > 1)
+                {
+                    <li class="page-item"><a class="page-link" href="@Function.PageUrl(Context.Request, page - 1)">&laquo;</a></li>
+                }
+                else
+                {
+                    <li class="page-item disabled"><a class="page-link" href="#">&laquo;</a></li>
+                }
+                @for (int i = 1; i <= total; i++)
+                {
+                    if (i == page)
+                    {
+                        <li class="active page-item disabled"><a class="page-link" href="javascript:;" style="pointer-events:none">@i</a></li>
+                    }
+                    else
+                    {
+                        <li class="page-item"><a class="page-link" href="@Function.PageUrl(Context.Request, i)">@i</a></li>
+                    }
+                }
+                @if (page < total)
+                {
+                    <li class="page-item"><a class="page-link link-next-pre" href="@Function.PageUrl(Context.Request, page + 1)">&raquo;</a></li>
+                }
+            </ul>
+        </nav>
+    </div>
+}

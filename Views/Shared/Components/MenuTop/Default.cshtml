@@ -1,0 +1,50 @@
+@model IEnumerable<TbMenu>
+@{
+    var all = Model.ToList();
+    var level1 = all.Where(m => m.Levels == 1).OrderBy(m => m.Position).ToList();
+    string Link(TbMenu m) => string.IsNullOrEmpty(m.Alias) ? "/" : "/" + m.Alias;
+}
+@foreach (var m1 in level1)
+{
+    var kids = all.Where(k => k.ParentId == m1.MenuId).OrderBy(k => k.Position).ToList();
+    if (kids.Count == 0)
+    {
+        <li class="nav-item">
+            <a class="nav-link" href="@Link(m1)" title="@m1.Title">@m1.Title</a>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item has-childs">
+            <a href="@Link(m1)" class="nav-link" title="@m1.Title">@m1.Title <i class="dropcon"></i></a>
+            <i class="open_mnu down_icon"></i>
+            <ul class="dropdown-menu">
+                @foreach (var m2 in kids)
+                {
+                    var kids3 = all.Where(k => k.ParentId == m2.MenuId).OrderBy(k => k.Position).ToList();
+                    if (kids3.Count == 0)
+                    {
+                        <li class="nav-item-lv2">
+                            <a class="nav-link" href="@Link(m2)" title="@m2.Title">@m2.Title</a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="dropdown-submenu nav-item-lv2 has-childs2">
+                            <a class="nav-link" href="@Link(m2)" title="@m2.Title">@m2.Title <i class="dropcon"></i></a>
+                            <i class="open_mnu down_icon"></i>
+                            <ul class="dropdown-menu">
+                                @foreach (var m3 in kids3)
+                                {
+                                    <li class="nav-item-lv3">
+                                        <a class="nav-link" href="@Link(m3)" title="@m3.Title">@m3.Title</a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
+                }
+            </ul>
+        </li>
+    }
+}

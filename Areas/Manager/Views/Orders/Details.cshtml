@@ -1,0 +1,6 @@
+@model TbOrder
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+}
+@* Dùng chung giao diện với trang chi tiết đơn của Admin *@
+<partial name="~/Areas/Admin/Views/Orders/Details.cshtml" model="Model" />

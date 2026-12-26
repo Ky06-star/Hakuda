@@ -1,0 +1,8 @@
+@model ProductListComponentModel
+
+@foreach (var item in Model.Products)
+{
+    <div class="@Model.Wrapper">
+        <partial name="_ProductItem" model="item" />
+    </div>
+}

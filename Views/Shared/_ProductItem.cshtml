@@ -1,0 +1,41 @@
+@model TbProduct
+@{
+    string sUrl = Function.ProductUrl(Model.Alias, Model.ProductId);
+    int price = Function.EffectivePrice(Model.Price, Model.PriceSale);
+    int percent = Function.DiscountPercent(Model.Price, Model.PriceSale);
+    bool soldOut = !Model.IsPreOrder && (Model.Quantity ?? 0) <= 0;
+}
+<div class="item_product_main">
+    <form method="post" action="/gio-hang/them" class="variants product-action">
+        <a class="image_thumb scale_hover" href="@sUrl" title="@Model.Title">
+            <img width="480" height="480" class="image1" src="@Model.Image" alt="@Model.Title" />
+        </a>
+        <div class="group_action">
+            <input type="hidden" name="id" value="@Model.ProductId" />
+            @if (soldOut)
+            {
+                @* type="button" nên bấm không gửi biểu mẫu; không dùng "disabled" vì giao diện sẽ tô nút thành màu xám *@
+                <button type="button" class="btn btn-views" style="cursor:not-allowed" title="Hết hàng" aria-disabled="true">
+                    <span>Hết hàng</span>
+                </button>
+            }
+            else
+            {
+            <button type="submit" class="btn-buy btn-cart btn-left btn btn-views left-to active" title="Thêm vào giỏ">
+                <span>Thêm vào giỏ</span>
+            </button>
+            }
+        </div>
+    </form>
+    <div class="product-info">
+        <h3 class="product-name"><a href="@sUrl" title="@Model.Title">@Model.Title</a></h3>
+        <div class="price-box">
+            <span class="price">@Function.FormatPrice(price)</span>
+            @if (percent > 0)
+            {
+                <span class="compare-price">@Function.FormatPrice(Model.Price)</span>
+                <span class="smart">-@(percent)%</span>
+            }
+        </div>
+    </div>
+</div>

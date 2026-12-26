@@ -1,0 +1,52 @@
+@model Hakuda.Models.TbProduct
+@using Microsoft.AspNetCore.Mvc.Rendering
+@* Thương hiệu và bốn ô nhóm hàng của form thêm / sửa sản phẩm. Xử lý khi lưu: Utilities/ProductGroups.cs *@
+@{
+    var group = (ProductGroupInput)ViewBag.Group;
+    var options = (ProductGroupOptions)ViewBag.GroupOptions;
+    var selects = new[]
+    {
+        ("MetalBuild", "Metal Build", group.MetalBuild, options.MetalBuilds),
+        ("Accessory", "Phụ trợ", group.Accessory, options.Accessories),
+        ("Figure", "Figure", group.Figure, options.Figures)
+    };
+}
+<div class="form-group">
+    <label asp-for="Brand" class="control-label">Thương hiệu <span class="text-danger">*</span></label>
+    <input asp-for="Brand" class="form-control" type="text" maxlength="100" list="brand-list" autocomplete="off" placeholder="Chọn hoặc gõ thương hiệu mới" />
+    <datalist id="brand-list">
+        @foreach (var b in options.Brands)
+        {
+            <option value="@b"></option>
+        }
+    </datalist>
+    <span asp-validation-for="Brand" class="text-danger"></span>
+</div>
+<p class="text-muted mb-2">Mỗi sản phẩm thuộc một trong bốn ô dưới đây. Chọn một ô thì ba ô kia tự chuyển sang "@ProductGroups.None".</p>
+<div class="form-group">
+    <label for="Group_ModelKit" class="control-label">Model Kit <span class="text-danger">*</span></label>
+    <input id="Group_ModelKit" name="Group.ModelKit" value="@group.ModelKit" data-none="@ProductGroups.None" class="form-control" type="text" maxlength="150" list="kit-list" autocomplete="off" placeholder="Chọn hoặc gõ model kit mới" />
+    <datalist id="kit-list">
+        <option value="@ProductGroups.None"></option>
+        @foreach (var k in options.ModelKits)
+        {
+            <option value="@k.Title">@k.Parent</option>
+        }
+    </datalist>
+    @Html.ValidationMessage("Group.ModelKit", new { @class = "text-danger" })
+</div>
+@foreach (var (name, label, value, items) in selects)
+{
+    <div class="form-group">
+        <label for="Group_@name" class="control-label">@label <span class="text-danger">*</span></label>
+        <select id="Group_@name" name="Group.@name" class="form-control js-group">
+            <option value="">-- Chọn --</option>
+            <option value="0" selected="@(value == 0)">@ProductGroups.None</option>
+            @foreach (var item in items)
+            {
+                <option value="@item.Value" selected="@(value > 0 && item.Value == value.ToString())">@item.Text</option>
+            }
+        </select>
+        @Html.ValidationMessage("Group." + name, new { @class = "text-danger" })
+    </div>
+}

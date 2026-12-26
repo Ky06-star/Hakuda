@@ -1,0 +1,79 @@
+@model AccountListViewModel
+@{
+    ViewData["Title"] = "Tài khoản";
+    int? me = Context.Session.GetInt32("AccountId");
+    string here = Context.Request.Path + Context.Request.QueryString;
+}
+<div class="content-wrapper">
+    <section class="content-header"><div class="container-fluid"><h1>Tài khoản <small class="text-muted">(@Model.Total)</small></h1></div></section>
+    <section class="content"><div class="container-fluid">
+        @if (TempData["AccMsg"] != null)
+        {
+            <div class="alert alert-info">@TempData["AccMsg"]</div>
+        }
+        <div class="card">
+            <div class="card-header">
+                <form method="get" action="/Admin/Accounts" class="hk-filter">
+                    <div class="grow"><label for="f-q">Tìm tài khoản</label><input id="f-q" type="search" name="q" value="@Model.Q" class="form-control form-control-sm" placeholder="Tên đăng nhập, họ tên, email hoặc số điện thoại" /></div>
+                    <div>
+                        <label for="f-role">Vai trò</label>
+                        <select id="f-role" name="role" class="form-control form-control-sm">
+                            <option value="">Tất cả</option>
+                            @foreach (var r in Model.Roles)
+                            {
+                                <option value="@r.RoleId" selected="@(Model.Role == r.RoleId)">@(r.Description ?? r.RoleName)</option>
+                            }
+                        </select>
+                    </div>
+                    <div>
+                        <label for="f-active">Trạng thái</label>
+                        <select id="f-active" name="active" class="form-control form-control-sm">
+                            <option value="">Tất cả</option>
+                            <option value="true" selected="@(Model.Active == true)">Đang hoạt động</option>
+                            <option value="false" selected="@(Model.Active == false)">Đã khóa</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm">Tìm</button>
+                    @if (!string.IsNullOrEmpty(Model.Q) || Model.Role != null || Model.Active != null) { <a href="/Admin/Accounts" class="btn btn-link btn-sm">Xóa lọc</a> }
+                    <a href="/Admin/Accounts/Create" class="btn btn-success btn-sm">+ Thêm tài khoản</a>
+                </form>
+            </div>
+            <div class="card-body table-responsive p-0">
+                <table class="table table-hover">
+                    <thead><tr><th>Tên đăng nhập</th><th>Họ tên</th><th>Email</th><th>SĐT</th><th>Vai trò</th><th>Đơn hàng</th><th>Đăng nhập gần nhất</th><th>Trạng thái</th><th></th></tr></thead>
+                    <tbody>
+                    @if (Model.Items.Count == 0)
+                    {
+                        <tr><td colspan="9" class="text-muted">Không có tài khoản nào phù hợp.</td></tr>
+                    }
+                    @foreach (var m in Model.Items)
+                    {
+                        int orders = Model.OrderCounts.GetValueOrDefault(m.Username ?? "");
+                        <tr>
+                            <td>@m.Username @if (m.AccountId == me) { <span class="text-muted small">(bạn)</span> }</td>
+                            <td>@m.FullName</td><td>@m.Email</td><td>@m.Phone</td>
+                            <td>@(m.Role?.Description ?? m.Role?.RoleName)</td>
+                            <td>@if (orders > 0) { <a href="@Url.Action("Index", "Orders", new { account = m.Username })">@orders đơn</a> } else { <span class="text-muted">0</span> }</td>
+                            <td>@(m.LastLogin?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa đăng nhập")</td>
+                            <td>@if (m.IsActive) { <span class="badge badge-success">Hoạt động</span> } else { <span class="badge badge-warning">Đã khóa</span> }</td>
+                            <td class="text-nowrap">
+                                <a href="/Admin/Accounts/Edit/@m.AccountId" class="btn btn-primary btn-sm">Sửa</a>
+                                @if (m.AccountId != me)
+                                {
+                                    <form asp-action="SetActive" method="post" class="d-inline" onsubmit="return confirm(this.dataset.ask);" data-ask="@(m.IsActive ? $"Khóa tài khoản {m.Username}? Người này sẽ bị đăng xuất ngay." : $"Mở khóa tài khoản {m.Username}?")">
+                                        <input type="hidden" name="id" value="@m.AccountId" />
+                                        <input type="hidden" name="active" value="@((!m.IsActive).ToString().ToLower())" />
+                                        <input type="hidden" name="returnUrl" value="@here" />
+                                        <button type="submit" class="btn btn-sm @(m.IsActive ? "btn-danger" : "btn-outline-secondary")">@(m.IsActive ? "Khóa" : "Mở khóa")</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+            <partial name="_AdminPager" model="Tuple.Create(Model.Page, Model.TotalPages)" />
+        </div>
+    </div></section>
+</div>

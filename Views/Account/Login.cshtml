@@ -1,0 +1,42 @@
+@{
+    ViewData["Title"] = "Đăng nhập - HAKUDA";
+}
+<section class="section">
+    <div class="container">
+        <div class="wrap_background_aside page_login">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 col-sm-12 col-xl-4 offset-0 offset-xl-4 offset-lg-4 offset-md-3 col-12">
+                    <div class="page-login pagecustome clearfix">
+                        <div class="wpx">
+                            <h1 class="title_heads a-center"><span>Đăng nhập</span></h1>
+                            <div id="login" class="section">
+                                <form method="post" action="/dang-nhap" id="customer_login">
+                                    <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+                                    <span class="form-signup" style="color:red;">@ViewBag.Error</span>
+                                    <div class="form-signup clearfix">
+                                        <fieldset class="form-group">
+                                            <input type="text" class="form-control form-control-lg" name="username" placeholder="Tên đăng nhập" required />
+                                        </fieldset>
+                                        <fieldset class="form-group">
+                                            <input type="password" class="form-control form-control-lg" name="password" placeholder="Mật khẩu" required />
+                                        </fieldset>
+                                        <div class="pull-xs-left"><input class="btn btn-style btn_50" type="submit" value="Đăng nhập" /></div>
+                                        <div class="btn_boz_khac">
+                                            <div class="btn_khac"><a href="/dang-ky" class="btn-link-style btn-register" title="Đăng ký tại đây">Đăng ký tại đây</a></div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/breadcrumb_style.scss.css" />
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/style_page.scss.css" />
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/account_oder_style.scss.css" />
+}

@@ -1,0 +1,18 @@
+@model TbOrder
+@{
+    ViewData["Title"] = "Đặt hàng thành công - HAKUDA";
+}
+<section class="page layout-404">
+    <div class="container">
+        <div class="margin-bottom-40 margin-top-40 a-center">
+            <h1>Đặt hàng thành công</h1>
+            <p>Cảm ơn <strong>@Model.CustomerName</strong>. Mã đơn hàng của bạn là <strong>@Model.Code</strong>, tổng tiền <strong>@Function.FormatPrice(Model.TotalAmount)₫</strong>.</p>
+            <p>HAKUDA sẽ liên hệ qua số điện thoại @Model.Phone để xác nhận đơn.</p>
+            <a href="/" class="btn-home">QUAY LẠI TRANG CHỦ</a>
+        </div>
+    </div>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/404page.scss.css" />
+}

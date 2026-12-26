@@ -1,0 +1,10 @@
+@model Tuple<int, int>
+@* Trang hiện tại, tổng số trang; giữ nguyên các điều kiện đang lọc trên đường dẫn *@
+@if (Model.Item2 > 1)
+{
+    <div class="card-footer d-flex justify-content-between align-items-center">
+        <div>@if (Model.Item1 > 1) { <a class="btn btn-outline-secondary btn-sm" href="@Function.PageUrl(Context.Request, Model.Item1 - 1)">&laquo; Trước</a> }</div>
+        <div>Trang @Model.Item1 / @Model.Item2</div>
+        <div>@if (Model.Item1 < Model.Item2) { <a class="btn btn-outline-secondary btn-sm" href="@Function.PageUrl(Context.Request, Model.Item1 + 1)">Sau &raquo;</a> }</div>
+    </div>
+}

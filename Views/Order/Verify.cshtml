@@ -1,0 +1,44 @@
+@model string
+@{
+    ViewData["Title"] = "Tra cứu đơn hàng - HAKUDA";
+    bool signedIn = Context.Session.GetInt32("CustomerId") != null;
+}
+<section class="main-cart-page">
+    <div class="container ck">
+        <div class="ck-verify ck-panel">
+            <h1 class="ck-title">Tra cứu đơn hàng</h1>
+            <p class="ck-muted">Nhập mã đơn và số điện thoại bạn đã dùng khi đặt hàng.</p>
+            @if (ViewBag.Error != null)
+            {
+                <div class="ck-note error" role="alert"><div>@ViewBag.Error</div></div>
+            }
+            <form method="post" action="/tra-cuu-don" class="ck-form">
+                @Html.AntiForgeryToken()
+                <div class="ck-field">
+                    <label for="ck-code">Mã đơn hàng</label>
+                    <input id="ck-code" name="code" value="@Model" maxlength="30" placeholder="Bắt đầu bằng HK" autocomplete="off" required />
+                </div>
+                <div class="ck-field">
+                    <label for="ck-phone">Số điện thoại</label>
+                    <input id="ck-phone" type="tel" name="phone" maxlength="15" autocomplete="tel" required />
+                </div>
+                <button type="submit" class="ck-btn">Xem đơn hàng</button>
+            </form>
+            <p class="ck-after">
+                @if (signedIn)
+                {
+                    <a href="/tai-khoan/don-hang" class="ck-link">Đơn hàng của tôi</a>
+                }
+                else
+                {
+                    <a href="/dang-nhap?returnUrl=/tai-khoan/don-hang" class="ck-link">Đã có tài khoản? Đăng nhập để xem tất cả đơn hàng</a>
+                }
+            </p>
+        </div>
+    </div>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/breadcrumb_style.scss.css" />
+    <link rel="stylesheet" href="/assets/css/checkout.css" asp-append-version="true" />
+}

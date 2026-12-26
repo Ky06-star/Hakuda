@@ -1,0 +1,58 @@
+@model OrderListViewModel
+@{
+    // Dùng chung cho Admin và Quản lý (Areas/Manager/Views/Orders/Index.cshtml)
+    ViewData["Title"] = "Đơn hàng";
+    string from = Model.From?.ToString("yyyy-MM-dd"), to = Model.To?.ToString("yyyy-MM-dd");
+    string Css(int? id) => "btn btn-sm mb-1 " + (Model.Status == id ? "btn-dark" : "btn-outline-dark");
+    string Link(int? id) => Url.Action("Index", new { status = id, q = Model.Q, from, to, account = Model.Account });
+}
+<div class="content-wrapper">
+    <section class="content-header"><div class="container-fluid"><h1>Đơn hàng <small class="text-muted">(@Model.Total)</small></h1></div></section>
+    <section class="content"><div class="container-fluid">
+        <div class="mb-2">
+            <a href="@Link(null)" class="@Css(null)">Tất cả</a>
+            <a href="@Link(0)" class="@Css(0)">Chờ thanh toán</a>
+            @foreach (var s in Model.Statuses)
+            {
+                <a href="@Link(s.OrderStatusId)" class="@Css(s.OrderStatusId)">@s.Name</a>
+            }
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <form method="get" action="@Url.Action("Index")" class="hk-filter">
+                    @if (Model.Status != null) { <input type="hidden" name="status" value="@Model.Status" /> }
+                    @if (!string.IsNullOrEmpty(Model.Account)) { <input type="hidden" name="account" value="@Model.Account" /> }
+                    <div class="grow"><label for="f-q">Tìm đơn</label><input id="f-q" type="search" name="q" value="@Model.Q" class="form-control form-control-sm" placeholder="Mã đơn, tên, số điện thoại hoặc email" /></div>
+                    <div><label for="f-from">Từ ngày</label><input id="f-from" type="date" name="from" value="@from" class="form-control form-control-sm" /></div>
+                    <div><label for="f-to">Đến ngày</label><input id="f-to" type="date" name="to" value="@to" class="form-control form-control-sm" /></div>
+                    <button type="submit" class="btn btn-primary btn-sm">Tìm</button>
+                    @if (Model.HasFilter) { <a href="@Url.Action("Index", new { status = Model.Status })" class="btn btn-link btn-sm">Xóa lọc</a> }
+                </form>
+                @if (!string.IsNullOrEmpty(Model.Account)) { <div class="mt-2">Chỉ hiện đơn của tài khoản <b>@Model.Account</b>.</div> }
+            </div>
+            <div class="card-body table-responsive p-0">
+                <table class="table table-hover">
+                    <thead><tr><th>Mã</th><th>Khách hàng</th><th>SĐT</th><th>Địa chỉ</th><th>SL</th><th>Tổng tiền</th><th>Thanh toán</th><th>Trạng thái</th><th>Ngày đặt</th><th></th></tr></thead>
+                    <tbody>
+                    @if (Model.Items.Count == 0)
+                    {
+                        <tr><td colspan="10" class="text-muted">Không có đơn hàng nào phù hợp.</td></tr>
+                    }
+                    @foreach (var o in Model.Items)
+                    {
+                        <tr>
+                            <td>@o.Code</td><td>@o.CustomerName</td><td>@o.Phone</td><td style="min-width:140px">@o.Address</td><td>@o.Quanlity</td>
+                            <td>@Function.FormatPrice(o.TotalAmount)₫</td>
+                            <td>@(o.PaymentMethod == "BANK" ? "Thanh toán trước" : "Khi nhận hàng") @if (o.IsPaid) { <span class="badge badge-success">Đã trả</span> } else { <span class="badge badge-warning">Chưa trả</span> }</td>
+                            <td>@o.StatusName</td>
+                            <td>@(o.CreatedDate?.ToString("dd/MM/yyyy HH:mm"))</td>
+                            <td><a href="@Url.Action("Details", new { id = o.OrderId })" class="btn btn-info btn-sm">Chi tiết</a></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+            <partial name="~/Areas/Admin/Views/Shared/_AdminPager.cshtml" model="Tuple.Create(Model.Page, Model.TotalPages)" />
+        </div>
+    </div></section>
+</div>

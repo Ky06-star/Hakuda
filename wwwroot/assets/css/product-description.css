@@ -1,0 +1,26 @@
+/* Phần "Mô tả sản phẩm" ở trang chi tiết: mọi mô tả dùng chung một kiểu chữ,
+   dù nội dung nhập từ trang quản trị có tiêu đề h1–h6 hay cỡ chữ riêng. */
+#content :is(h1, h2, h3, h4, h5, h6) {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.7;
+    margin: 0 0 15px;
+}
+
+#content :is(h1, h2, h3, h4, h5, h6) *,
+#content [style*="font-size"] {
+    font-size: inherit !important;
+}
+
+/* Một số mô tả cũ dán chữ vào thẻ code nên bị đổi font và màu */
+#content :is(code, pre, kbd, samp) {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    white-space: normal;
+}
+
+#content :is(ul, ol) {
+    margin-bottom: 15px;
+}

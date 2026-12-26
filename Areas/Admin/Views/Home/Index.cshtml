@@ -1,0 +1,209 @@
+@using System.Globalization
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Tổng quan";
+
+    // Thang đo của biểu đồ: chọn mốc tròn (1, 2, 5 x 10^n), tối đa 5 vạch
+    long max = Model.Daily.Max(d => d.Amount);
+    long step = 1;
+    while (step * 5 < max)
+    {
+        string s = step.ToString();
+        step = s[0] == '1' ? step * 2 : s[0] == '2' ? step / 2 * 5 : step * 2;
+    }
+    int ticks = (int)Math.Max(1, (max + step - 1) / step);
+    long top = step * ticks;
+
+    string Percent(long value, long total) => (total <= 0 ? 0 : value * 100.0 / total).ToString("0.##", CultureInfo.InvariantCulture) + "%";
+    string Short(long value)
+    {
+        var vi = new CultureInfo("vi-VN");
+        if (value >= 1_000_000_000) return (value / 1_000_000_000.0).ToString("0.##", vi) + " tỷ";
+        if (value >= 1_000_000) return (value / 1_000_000.0).ToString("0.##", vi) + " tr";
+        if (value >= 1_000) return (value / 1_000.0).ToString("0.##", vi) + " k";
+        return value.ToString(vi);
+    }
+
+    int labelEvery = Model.Days == 7 ? 1 : Model.Days == 30 ? 5 : 15;
+    int maxStatus = Math.Max(1, Model.Statuses.Count == 0 ? 1 : Model.Statuses.Max(s => s.Count));
+}
+<style>
+    .ov-tile { background: #fff; border-radius: 10px; border: 1px solid #e5e5e5; padding: 14px 16px; height: 100%; }
+    .ov-tile .lb { color: #666; }
+    .ov-tile .vl { font-size: 1.6rem; font-weight: 600; line-height: 1.3; color: #191919; }
+    .ov-tile .nt { color: #666; font-size: .85rem; }
+    .ov-chart { position: relative; height: 240px; margin: 12px 8px 30px 58px; }
+    .ov-grid { position: absolute; left: 0; right: 0; border-top: 1px solid #e7e7e7; }
+    .ov-grid.base { border-color: #c2c2c2; }
+    .ov-grid span { position: absolute; right: 100%; margin-right: 8px; transform: translateY(-50%); color: #666; font-size: .8rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .ov-cols { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; }
+    .ov-col { flex: 1 1 0; min-width: 0; position: relative; outline: none; }
+    .ov-col:hover, .ov-col:focus { background: rgba(0,0,0,.05); }
+    .ov-col .bar { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: calc(100% - 2px); max-width: 24px; background: #b42525; border-radius: 4px 4px 0 0; }
+    .ov-col .day { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 6px; color: #666; font-size: .8rem; white-space: nowrap; }
+    .ov-tip { display: none; position: absolute; z-index: 5; pointer-events: none; background: #fff; border: 1px solid #c2c2c2; border-radius: 4px; padding: 6px 10px; font-size: .85rem; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+    .ov-status { display: flex; align-items: center; margin-bottom: 14px; }
+    .ov-status .nm { flex: 0 0 124px; }
+    .ov-status .tr { flex: 1; }
+    .ov-status .br { height: 16px; background: #1a1a1a; border-radius: 0 4px 4px 0; }
+    .ov-status .ct { flex: 0 0 40px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .ov-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+</style>
+<div class="content-wrapper">
+    <section class="content-header"><div class="container-fluid"><h1>Tổng quan</h1></div></section>
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-3 col-6"><div class="small-box bg-info"><div class="inner"><h3>@Model.ProductCount</h3><p>Sản phẩm</p></div><div class="icon"><i class="fas fa-box"></i></div><a href="/Admin/Products" class="small-box-footer">Quản lý <i class="fas fa-arrow-circle-right"></i></a></div></div>
+                <div class="col-lg-3 col-6"><div class="small-box bg-success"><div class="inner"><h3>@Model.OrderCount</h3><p>Đơn hàng</p></div><div class="icon"><i class="fas fa-shopping-cart"></i></div><a href="/Admin/Orders" class="small-box-footer">Quản lý <i class="fas fa-arrow-circle-right"></i></a></div></div>
+                <div class="col-lg-3 col-6"><div class="small-box bg-warning @(Model.ContactUnread > 0 ? "hk-alert" : "")"><div class="inner"><h3>@Model.ContactUnread</h3><p>Liên hệ chưa đọc</p></div><div class="icon"><i class="fas fa-envelope"></i></div><a href="/Admin/Contacts" class="small-box-footer">Xem <i class="fas fa-arrow-circle-right"></i></a></div></div>
+                <div class="col-lg-3 col-6"><div class="small-box bg-danger"><div class="inner"><h3>@Model.BlogCount</h3><p>Bài viết</p></div><div class="icon"><i class="fas fa-newspaper"></i></div><a href="/Admin/Blogs" class="small-box-footer">Quản lý <i class="fas fa-arrow-circle-right"></i></a></div></div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+                <h2 class="h4 mb-0">Kinh doanh @Model.Days ngày qua</h2>
+                <div class="btn-group" role="group" aria-label="Khoảng thời gian">
+                    @foreach (int d in new[] { 7, 30, 90 })
+                    {
+                        <a href="/Admin?days=@d" class="btn btn-sm @(d == Model.Days ? "btn-primary" : "btn-outline-primary")" aria-current="@(d == Model.Days ? "true" : "false")">@d ngày</a>
+                    }
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-6 mb-3"><div class="ov-tile"><div class="lb">Doanh thu</div><div class="vl">@Function.FormatMoney(Model.Revenue)₫</div><div class="nt">Đơn đã thu tiền hoặc hoàn thành</div></div></div>
+                <div class="col-lg-3 col-6 mb-3"><div class="ov-tile"><div class="lb">Chờ thu tiền</div><div class="vl">@Function.FormatMoney(Model.Pending)₫</div><div class="nt">Đơn chưa thanh toán, chưa hoàn thành</div></div></div>
+                <div class="col-lg-3 col-6 mb-3"><div class="ov-tile"><div class="lb">Đơn đặt</div><div class="vl">@Model.PeriodOrders</div><div class="nt">Tính cả đơn đã hủy, trừ đơn chờ thanh toán</div></div></div>
+                <div class="col-lg-3 col-6 mb-3"><div class="ov-tile"><div class="lb">Đơn đã hủy</div><div class="vl">@Model.CancelledOrders</div><div class="nt">Không tính vào doanh thu</div></div></div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header"><h3 class="card-title">Doanh thu theo ngày đặt hàng (₫)</h3></div>
+                        <div class="card-body">
+                            @if (Model.Revenue == 0)
+                            {
+                                <p class="text-muted mb-0">Chưa có doanh thu trong @Model.Days ngày qua.</p>
+                            }
+                            else
+                            {
+                                <div class="ov-chart" id="ov-chart">
+                                    @for (int i = 0; i <= ticks; i++)
+                                    {
+                                        <div class="ov-grid @(i == 0 ? "base" : "")" style="bottom:@Percent(i, ticks)"><span>@Short(step * i)</span></div>
+                                    }
+                                    <div class="ov-cols">
+                                        @for (int i = 0; i < Model.Daily.Count; i++)
+                                        {
+                                            var d = Model.Daily[i];
+                                            string tip = $"{d.Date:dd/MM/yyyy}: {Function.FormatMoney(d.Amount)}₫ ({d.Orders} đơn)";
+                                            <div class="ov-col" tabindex="@(d.Orders > 0 ? 0 : -1)" role="img" aria-label="@tip" data-tip="@tip">
+                                                @if (d.Amount > 0) { <div class="bar" style="height:@Percent(d.Amount, top)"></div> }
+                                                @if ((Model.Daily.Count - 1 - i) % labelEvery == 0) { <span class="day">@d.Date.ToString("dd/MM", CultureInfo.InvariantCulture)</span> }
+                                            </div>
+                                        }
+                                    </div>
+                                    <div class="ov-tip" id="ov-tip"></div>
+                                </div>
+                                <details>
+                                    <summary>Xem dạng bảng</summary>
+                                    <table class="table table-sm mt-2 mb-0">
+                                        <thead><tr><th>Ngày</th><th class="ov-num">Số đơn</th><th class="ov-num">Doanh thu</th></tr></thead>
+                                        <tbody>
+                                        @foreach (var d in Model.Daily.Where(d => d.Orders > 0).Reverse())
+                                        {
+                                            <tr><td>@d.Date.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)</td><td class="ov-num">@d.Orders</td><td class="ov-num">@Function.FormatMoney(d.Amount)₫</td></tr>
+                                        }
+                                        </tbody>
+                                    </table>
+                                </details>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header"><h3 class="card-title">Đơn hàng theo trạng thái</h3></div>
+                        <div class="card-body">
+                            @foreach (var s in Model.Statuses)
+                            {
+                                <div class="ov-status">
+                                    <div class="nm">@s.Name</div>
+                                    <div class="tr"><div class="br" style="width:@Percent(s.Count, maxStatus)"></div></div>
+                                    <div class="ct">@s.Count</div>
+                                </div>
+                            }
+                            <a href="/Admin/Orders">Xem tất cả đơn hàng</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header"><h3 class="card-title">Bán chạy trong @Model.Days ngày qua</h3></div>
+                        <div class="card-body table-responsive p-0">
+                            <table class="table mb-0">
+                                <thead><tr><th>Sản phẩm</th><th class="ov-num">Đã đặt</th><th class="ov-num">Thành tiền</th></tr></thead>
+                                <tbody>
+                                @foreach (var p in Model.TopProducts)
+                                {
+                                    <tr><td><a href="/Admin/Products/Details/@p.ProductId" title="@p.Title">@Function.Truncate(p.Title, 60)</a></td><td class="ov-num">@p.Quantity</td><td class="ov-num">@Function.FormatMoney(p.Amount)₫</td></tr>
+                                }
+                                @if (Model.TopProducts.Count == 0) { <tr><td colspan="3" class="text-muted">Chưa có đơn hàng trong khoảng thời gian này.</td></tr> }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header"><h3 class="card-title">Cần nhập thêm: @Model.SoldOutCount hết hàng, @Model.LowStockCount sắp hết</h3></div>
+                        <div class="card-body table-responsive p-0">
+                            <table class="table mb-0">
+                                <thead><tr><th>Sản phẩm</th><th class="ov-num">Tồn kho</th><th></th></tr></thead>
+                                <tbody>
+                                @foreach (var p in Model.LowStock)
+                                {
+                                    int left = Math.Max(p.Quantity ?? 0, 0);
+                                    <tr>
+                                        <td><span title="@p.Title">@Function.Truncate(p.Title, 50)</span> @if (left == 0) { <span class="badge badge-danger">Hết hàng</span> } else { <span class="badge badge-warning">Sắp hết</span> }</td>
+                                        <td class="ov-num">@left</td>
+                                        <td class="ov-num"><a href="/Admin/Products/Edit/@p.ProductId">Cập nhật</a></td>
+                                    </tr>
+                                }
+                                @if (Model.LowStock.Count == 0) { <tr><td colspan="3" class="text-muted">Tất cả sản phẩm còn đủ hàng.</td></tr> }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h3 class="card-title">Đơn hàng mới nhất</h3></div>
+                <div class="card-body table-responsive p-0">
+                    <table class="table table-hover">
+                        <thead><tr><th>Mã</th><th>Khách hàng</th><th>SĐT</th><th>Tổng tiền</th><th>Trạng thái</th><th>Ngày đặt</th></tr></thead>
+                        <tbody>
+                        @foreach (var o in Model.LatestOrders)
+                        {
+                            <tr>
+                                <td><a href="/Admin/Orders/Details/@o.OrderId">@o.Code</a></td>
+                                <td>@o.CustomerName</td><td>@o.Phone</td>
+                                <td>@Function.FormatPrice(o.TotalAmount)₫</td>
+                                <td>@o.StatusName</td>
+                                <td>@(o.CreatedDate?.ToString("dd/MM/yyyy HH:mm"))</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+@section Scripts {
+    <script src="/assets/js/admin-dashboard.js" asp-append-version="true"></script>
+}

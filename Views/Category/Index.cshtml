@@ -1,0 +1,101 @@
+@model ProductListViewModel
+@{
+    ViewData["Title"] = Model.Title + " - HAKUDA";
+    var ranges = new[]
+    {
+        ("", "Tất cả mức giá"),
+        ("0-300000", "Dưới 300.000đ"),
+        ("300000-500000", "Từ 300.000đ - 500.000đ"),
+        ("500000-1000000", "Từ 500.000đ - 1 triệu"),
+        ("1000000-2000000", "Từ 1 triệu - 2 triệu"),
+        ("2000000-0", "Trên 2 triệu")
+    };
+    var sorts = new[]
+    {
+        ("default", "Mặc định"), ("alpha-asc", "A → Z"), ("alpha-desc", "Z → A"),
+        ("price-asc", "Giá tăng dần"), ("price-desc", "Giá giảm dần")
+    };
+    var currentSort = sorts.FirstOrDefault(s => s.Item1 == (Model.Sort ?? "default")).Item2 ?? "Mặc định";
+}
+<div class="opacity_sidebar"></div>
+<div class="layout-collection">
+    <div class="container">
+        <div class="row">
+            <aside class="dqdt-sidebar sidebar col-lg-2 col-12">
+                <div class="section-box-bg">
+                    <div class="filter-content">
+                        <div class="filter-container">
+                            <aside class="aside-item filter-price">
+                                <div class="aside-title"><h2><span>Chọn mức giá</span></h2></div>
+                                <div class="aside-content filter-group content_price">
+                                    <ul>
+                                        @foreach (var r in ranges)
+                                        {
+                                            <li class="filter-item filter-item--green">
+                                                <label>
+                                                    <a href="@Function.UrlWith(Context.Request, "price", r.Item1)" style="@((Model.Price ?? "") == r.Item1 ? "font-weight:bold;color:#e53935" : "")">@r.Item2</a>
+                                                </label>
+                                            </li>
+                                        }
+                                    </ul>
+                                </div>
+                            </aside>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            <div class="block-collection col-lg-10 col-12">
+                <div class="section-box-bg">
+                    <div class="category-products">
+                        @* Màn hình nhỏ: cột lọc giá nằm ẩn bên phải, bấm nút này để mở (assets/js/collection-filter.js) *@
+                        <button type="button" id="open-filters" class="d-lg-none" style="float:left">Bộ lọc</button>
+                        <div id="sort-by">
+                            <label class="left">Sắp xếp: </label>
+                            <ul id="sortBy">
+                                <li>
+                                    <span>@currentSort</span>
+                                    <ul>
+                                        @foreach (var s in sorts)
+                                        {
+                                            <li><a href="@Function.UrlWith(Context.Request, "sort", s.Item1)" title="@s.Item2">@s.Item2</a></li>
+                                        }
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="clearfix clear-fix"></div>
+                        <div class="products-view products-view-grid list_hover_pro">
+                            @if (Model.Products.Count == 0)
+                            {
+                                <div class="alert alert-warning margin-top-15">Hiện chưa có sản phẩm nào trong mục này. <a href="/collection/all">Xem tất cả sản phẩm</a></div>
+                            }
+                            else
+                            {
+                                <div class="row">
+                                    @foreach (var item in Model.Products)
+                                    {
+                                        <div class="col-6 col-xs-6 col-sm-6 col-md-4 col-lg-3 col-xl-3">
+                                            <partial name="_ProductItem" model="item" />
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </div>
+                        <partial name="_Pager" model="@(new Tuple<int, int>(Model.Page, Model.TotalPages))" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="/assets/js/collection-filter.js" asp-append-version="true"></script>
+}
+
+@section Styles {
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/breadcrumb_style.scss.css" />
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/sidebar_style.scss.css" />
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/collection_style.scss.css" />
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/search_style.scss.css" />
+}

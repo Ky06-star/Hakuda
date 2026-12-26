@@ -1,0 +1,76 @@
+@model TbAccount
+@{
+    ViewData["Title"] = "Thông tin cá nhân - HAKUDA";
+}
+<section class="main-cart-page">
+    <div class="container ck">
+        @if (TempData["ProfileMsg"] != null)
+        {
+            <div class="ck-note ok" role="status"><div>@TempData["ProfileMsg"]</div></div>
+        }
+        <div class="ck-account">
+            <partial name="_AccountNav" model='"info"' />
+            <div>
+                <section class="ck-panel">
+                    <h2 class="ck-heading">Thông tin của bạn</h2>
+                    @if (ViewBag.InfoError != null)
+                    {
+                        <div class="ck-note error ck-gap" role="alert"><div>@ViewBag.InfoError</div></div>
+                    }
+                    <form method="post" action="/tai-khoan" class="ck-form">
+                        @Html.AntiForgeryToken()
+                        <div class="ck-fields">
+                            <div class="ck-field">
+                                <label for="pf-user">Tên đăng nhập</label>
+                                <input id="pf-user" value="@Model.Username" readonly />
+                            </div>
+                            <div class="ck-field">
+                                <label for="pf-name">Họ và tên</label>
+                                <input id="pf-name" name="fullName" value="@Model.FullName" maxlength="50" autocomplete="name" required />
+                            </div>
+                            <div class="ck-field">
+                                <label for="pf-email">Email</label>
+                                <input id="pf-email" type="email" name="email" value="@Model.Email" maxlength="50" autocomplete="email" required />
+                            </div>
+                            <div class="ck-field">
+                                <label for="pf-phone">Số điện thoại <span>(không bắt buộc)</span></label>
+                                <input id="pf-phone" type="tel" name="phone" value="@Model.Phone" maxlength="15" autocomplete="tel" />
+                            </div>
+                        </div>
+                        <button type="submit" class="ck-btn ck-save">Lưu thông tin</button>
+                    </form>
+                </section>
+                <section class="ck-panel">
+                    <h2 class="ck-heading">Đổi mật khẩu</h2>
+                    @if (ViewBag.PasswordError != null)
+                    {
+                        <div class="ck-note error ck-gap" role="alert"><div>@ViewBag.PasswordError</div></div>
+                    }
+                    <form method="post" action="/tai-khoan/mat-khau" class="ck-form">
+                        @Html.AntiForgeryToken()
+                        <div class="ck-fields">
+                            <div class="ck-field wide">
+                                <label for="pf-old">Mật khẩu hiện tại</label>
+                                <input id="pf-old" type="password" name="currentPassword" autocomplete="current-password" required />
+                            </div>
+                            <div class="ck-field">
+                                <label for="pf-new">Mật khẩu mới <span>(ít nhất @PasswordHelper.MinLength ký tự)</span></label>
+                                <input id="pf-new" type="password" name="newPassword" minlength="@PasswordHelper.MinLength" autocomplete="new-password" required />
+                            </div>
+                            <div class="ck-field">
+                                <label for="pf-again">Nhập lại mật khẩu mới</label>
+                                <input id="pf-again" type="password" name="confirmPassword" autocomplete="new-password" required />
+                            </div>
+                        </div>
+                        <button type="submit" class="ck-btn ck-save">Đổi mật khẩu</button>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/breadcrumb_style.scss.css" />
+    <link rel="stylesheet" href="/assets/css/checkout.css" asp-append-version="true" />
+}

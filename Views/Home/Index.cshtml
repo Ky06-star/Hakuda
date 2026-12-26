@@ -1,0 +1,410 @@
+@{
+    ViewData["Title"] = "HAKUDA - Hobby Store";
+}
+
+
+
+<section class="section_slider container">
+	<div class="row">
+		<div class="col-lg-8 col-md-8 col-sm-8 col-xs-12 col-12">
+			<div class="slide-swiper swiper-container">
+				<div class="swiper-wrapper">
+
+
+
+					<div class="swiper-slide">
+						<a href="/collection/all" class="a_tow_slide" title="HAKUDA - Hobby Store">
+							<picture>
+								<source media="(min-width: 1200px)" srcset="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/slider_1.jpg">
+								<source media="(min-width: 992px)" srcset="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/slider_1.jpg">
+								<source media="(min-width: 569px)" srcset="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/slider_1.jpg">
+								<source media="(max-width: 480px)" srcset="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/slider_1.jpg">
+								<img width="911" height="364" src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/slider_1.jpg" alt="HAKUDA - Hobby Store" class="img-responsive center-block" />
+							</picture>
+						</a>
+					</div>
+
+
+
+
+
+
+
+
+
+
+
+
+				</div>
+				<div class="swiper-button-next"></div>
+				<div class="swiper-button-prev"></div>
+			</div>
+		</div>
+		<div class="col-lg-4 col-md-4 col-sm-4 col-xs-12 col-12">
+			<div class="banner_slide">
+				<a class="a_banner a_banner_1" href="/collection/all" title="Banner">
+					<img width="444" height="177" src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/banner_right_1.jpg" alt="Banner"/>
+				</a>
+			</div>
+			<div class="banner_slide">
+				<a class="a_banner" href="/collection/pre-order" title="Banner">
+					<img width="444" height="177" src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/banner_right_2.jpg" alt="Banner"/>
+				</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+
+
+
+<section class="section_flash_sale container">
+	<div class="box-deal">
+		<div class="time_box">
+			<h2 class="title">
+				<a href="/collection/pre-order" title="Pre Order">
+					<img width="304" height="70" alt="Pre Order" src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/flash.png"> 
+				</a>
+			</h2>
+			<div class="see-more">
+				<a href="/collection/pre-order" title="Xem tất cả" class="a-show-more">Xem tất cả</a>
+			</div>
+		</div>
+		<div class="swi_deal_pro swiper-container">
+			<div class="swiper-wrapper load-after" data-section="section_flash_sale">
+				<div class="col-xl-15 col-lg-3 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+					<div class="item_product_main"></div>
+				</div>
+				<div class="col-xl-15 col-lg-3 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+					<div class="item_product_main"></div>
+				</div>
+				<div class="col-xl-15 col-lg-3 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+					<div class="item_product_main"></div>
+				</div>
+				<div class="col-xl-15 col-lg-3 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+					<div class="item_product_main"></div>
+				</div>
+				<div class="col-xl-15 col-lg-3 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+					<div class="item_product_main"></div>
+				</div>
+				<script type="text/x-custom-template" data-template="section_flash_sale">@await Component.InvokeAsync("Product", new { type = "sale", take = 10, wrapper = "swiper-slide" })</script>
+			</div>
+			<div class="swiper-button-prev"></div>
+			<div class="swiper-button-next"></div>
+		</div>
+	</div>
+</section>
+
+
+<section class="section_cate container">
+	<h2 class="title-module">
+		<a href="/not-found" title="Danh mục nổi bật">Danh mục nổi bật</a>
+	</h2>
+	<div class="swi_cate_pro swiper-container">
+		<div class="swiper-wrapper">@foreach (var box in (List<CategoryBox>)ViewBag.categoryBoxes)
+{
+    <div class="swiper-slide">
+        <div class="item-cate">
+            <div class="itemcate">
+                <a class="image" href="/collection/@box.Category.Alias" title="@box.Category.Title">
+                    <img width="250" height="250" src="@box.Category.Icon" alt="@box.Category.Title" />
+                </a>
+                <div class="box_cont_cate">
+                    <h3><a class="line-clamp line-clamp-1" href="/collection/@box.Category.Alias" title="@box.Category.Title">@box.Category.Title</a></h3>
+                    <span>(@box.Count sản phẩm)</span>
+                </div>
+            </div>
+            <div class="item-pro-cate">
+                @foreach (var p in box.Products)
+                {
+                    <a class="image_thumb" href="@Function.ProductUrl(p.Alias, p.ProductId)" title="@p.Title">
+                        <img width="480" height="480" src="@p.Image" alt="@p.Title" />
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+}</div>
+		<div class="swiper-button-prev"></div>
+		<div class="swiper-button-next"></div>
+	</div>
+</section>
+
+
+<section class="section_product section_product_1 container">
+	<h2 class="title-module">
+		<a href="/collection/san-pham-noi-bat" title="Top sản phẩm bán chạy">Top sản phẩm bán chạy</a>
+
+	</h2>
+	<div class="swi_product_one swiper-container">
+		<div class="swiper-wrapper load-after" data-section="section_product_1">
+			<div class="col-xl-15 col-lg-3 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+				<div class="item_product_main"></div>
+			</div>
+			<div class="col-xl-15 col-lg-3 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+				<div class="item_product_main"></div>
+			</div>
+			<div class="col-xl-15 col-lg-3 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+				<div class="item_product_main"></div>
+			</div>
+			<div class="col-xl-15 col-lg-3 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+				<div class="item_product_main"></div>
+			</div>
+			<div class="col-xl-15 col-lg-3 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+				<div class="item_product_main"></div>
+			</div>
+			<script type="text/x-custom-template" data-template="section_product_1">@await Component.InvokeAsync("Product", new { type = "bestseller", take = 10, wrapper = "swiper-slide" })</script>
+		</div>
+		<div class="swiper-button-prev"></div>
+		<div class="swiper-button-next"></div>
+	</div>
+	<div class="show-more-pro">
+		<a href="/collection/san-pham-noi-bat" title="Xem tất cả" class="a-show-more">Xem tất cả</a>
+	</div>
+</section>
+
+
+
+
+
+
+
+
+
+<section class="section_product_tab container ">
+	<div class="tabwrap not-dqtab e-tabs ajax-tab-1" data-section="ajax-tab-1">
+		<h2 class="title-module">
+			<a href="/collection/all" title="Thương hiệu nổi bật">Thương hiệu nổi bật</a>
+
+		</h2>
+		<div class="twrap navbar-pills tabs tabs-title tabtitle1 link_tab_check_click closetab ajax clearfix">
+
+
+			<div class="tab-link item has-content" data-tab="tab-1" data-url="/home/tab/first/motor-nuclear">
+				<span>MOTOR NUCLEAR</span>
+			</div>
+
+
+			<div class="tab-link item " data-tab="tab-2" data-url="/home/tab/first/inera-snaa">
+				<span>SNAA/INERA+</span>
+			</div>
+
+
+			<div class="tab-link item " data-tab="tab-3" data-url="/home/tab/first/bandai">
+				<span>BANDAI</span>
+			</div>
+		</div>
+		<div class="clearfix"></div>
+		<div class="row">
+			<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 col-12">
+				<div class="uwrap_tab">
+
+
+
+
+					<div class="tab-content tab-1">
+						<div class="swiper-first swiper-container">
+							<div class="swiper-wrapper load-after" data-section="section_product_tab">
+								<div class="col-xl-4 col-lg-4 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+									<div class="item_product_main">
+									</div>
+								</div>
+								<div class="col-xl-4 col-lg-4 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+									<div class="item_product_main">
+									</div>
+								</div>
+								<div class="col-xl-4 col-lg-4 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+									<div class="item_product_main">
+									</div>
+								</div>
+								<div class="col-xl-4 col-lg-4 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+									<div class="item_product_main">
+									</div>
+								</div>
+								<div class="col-xl-4 col-lg-4 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+									<div class="item_product_main">
+									</div>
+								</div>
+								<div class="col-xl-4 col-lg-4 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+									<div class="item_product_main">
+									</div>
+								</div>
+								<script type="text/x-custom-template" data-template="section_product_tab">@await Component.InvokeAsync("Product", new { type = "brand:motor-nuclear", take = 8, wrapper = "swiper-slide" })</script>
+							</div>
+							<div class="swiper-button-prev"></div>
+							<div class="swiper-button-next"></div>
+						</div>
+					</div>
+
+
+					<div class="tab-content tab-2">
+					</div>
+
+
+					<div class="tab-content tab-3">
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+
+<section class="section_3_banner">
+	<div class="container">
+		<div class="box_banner_index row">
+			<div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-xs-12">
+				<a class="three_banner" href="/collection/all" title="Banner">
+					<img width="440" height="210" class="lazyload" src="data:image/png;base64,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"  
+						 data-src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/img_3banner_1.jpg" alt="Banner"/>
+				</a>
+			</div>
+			<div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-xs-12">
+				<a class="three_banner" href="/collection/all" title="Banner">
+					<img width="440" height="210" class="lazyload" src="data:image/png;base64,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"  
+						 data-src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/img_3banner_2.jpg" alt="Banner"/>
+				</a>
+			</div>
+			<div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-xs-12">
+				<a class="three_banner" href="/collection/pre-order" title="Banner">
+					<img width="440" height="210" class="lazyload" src="data:image/png;base64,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"  
+						 data-src="/assets/bizweb.dktcdn.net/100/688/580/themes/1147474/assets/img_3banner_3.jpg" alt="Banner"/>
+				</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+
+
+
+
+
+
+
+<section class="section_product_tab_3 container">
+	<div class="tabwrap not-dqtab3 e-tabs ajax-tab-3" data-section="ajax-tab-3">
+		<h2 class="title-module">
+			<a href="/collection/phu-tro" title="Phụ trợ">Phụ trợ</a>
+	
+		</h2>
+		<div class="twrap navbar-pills tabs tabs-title tabtitle3 link_tab_check_click_3 closetab ajax clearfix">
+
+			<div class="tab-link item has-content" data-tab="tab-three-1" data-url="/home/tab/three/phu-kien">
+				<span>Phụ kiện mô hình</span>
+			</div>
+
+			<div class="tab-link item " data-tab="tab-three-2" data-url="/home/tab/three/dung-cu-bandai">
+				<span>Dụng cụ Bandai</span>
+			</div>
+
+			<div class="tab-link item " data-tab="tab-three-3" data-url="/home/tab/three/dung-cu-khac">
+				<span>Dụng cụ khác</span>
+			</div>
+		</div>
+		<div class="clearfix"></div>
+		<div class="uwrap_tab">
+
+
+			<div class="tab-content tab-three-1">
+				<div class="swiper-three swiper-container"> 
+					<div class="swiper-wrapper load-after" data-section="section_product_tab_3">
+						<div class="col-xl-15 col-lg-3 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+							<div class="item_product_main">
+							</div>
+						</div>
+						<div class="col-xl-15 col-lg-3 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+							<div class="item_product_main">
+							</div>
+						</div>
+						<div class="col-xl-15 col-lg-3 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+							<div class="item_product_main">
+							</div>
+						</div>
+						<div class="col-xl-15 col-lg-3 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+							<div class="item_product_main">
+							</div>
+						</div>
+						<div class="col-xl-15 col-lg-3 col-md-4 col-sm-6 col-xs-12 swiper-slide item_null">
+							<div class="item_product_main">
+							</div>
+						</div>
+						<script type="text/x-custom-template" data-template="section_product_tab_3">@await Component.InvokeAsync("Product", new { type = "cat:phu-kien", take = 10, wrapper = "swiper-slide" })</script>
+					</div>
+					<div class="swiper-button-prev"></div>
+					<div class="swiper-button-next"></div>
+				</div>
+				<div class="show-more-pro">
+					<a href="" title="Xem tất cả" class="a-show-more">Xem tất cả</a>
+				</div>
+			</div>
+
+			<div class="tab-content tab-three-2">
+			</div>
+
+			<div class="tab-content tab-three-3">
+			</div>
+		</div>
+	</div>
+</section>
+<script src="/assets/js/home.js" asp-append-version="true"></script>
+
+
+
+
+
+
+
+<section class="secttion_blog container">
+	<div class="tabwrap not-dqtab4 e-tabs ajax-tab-4" data-section="ajax-tab-4">
+		<h2 class="title-module">
+			<a href="/tin-tuc" title="Tin tức mới">Tin tức mới</a>
+		</h2>
+		<div class="twrap navbar-pills tabs tabs-title tabtitle4 link_tab_check_click_4 closetab ajax clearfix">
+
+
+
+			<div class="tab-link item has-content" data-tab="tab-blog-1" data-url="tin-tuc">
+				<span>Tin tức </span>
+			</div>
+
+
+
+
+
+			
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		</div>
+		<div class="clearfix"></div>
+		<div class="uwrap_tab">
+
+
+
+
+
+
+			<div class="tab-content tab-blog-1"><div class="row">@await Component.InvokeAsync("Blog", new { take = 4 })</div></div>
+
+			
+
+
+
+		</div>
+	</div>
+</section>
+
+			
